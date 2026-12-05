@@ -11,4 +11,4 @@
 | CF-007 | 后续研发 P1：官方API增量改版 | Antigravity | PENDING | 将规则引擎检查闭环接入官方 EDA 原理图/PCB 增量改版与自动回滚 |
 | CF-008 | 后续研发 P2：官方练习与3案例实板 | Antigravity + OpenCode | PENDING | 完成 555 呼吸灯、ESP32 传感器板、降本改版在嘉立创 EDA 内的全流程实板验证 |
 | CF-009 | 后续研发 P3：Pocket Synesthesia 外部验证 | Antigravity + GPT | PENDING | 仅在核心闭环通过后，作为外部实物验证样本测试规则引擎与增量改版 |
-| CF-010 | 赛事发布（需用户确认） | User + Antigravity | BLOCKED_USER | 创建公开 GitHub 仓库、录制演示视频、登录 OSHWHub 提交报名立项 |
+| CF-010 | 赛事发布与开源建仓 | User + Antigravity | IN_PROGRESS | 已完成 OSHWHub 报名立项与 GitHub 公开仓库 `liujinwen0808/CircuitForge-AI` 创建并推送；演示视频待后续录制发布 |

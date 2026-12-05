@@ -1,7 +1,9 @@
 {
   "project_name": "CircuitForge AI",
   "repo_root": "E:/GMN/CircuitForge-AI",
-  "updated_at": "2026-12-05T12:06:00+08:00",
+  "github_repo": "https://github.com/liujinwen0808/CircuitForge-AI",
+  "oshwhub_registration_submitted": true,
+  "updated_at": "2026-12-05T13:05:00+08:00",
   "environment": {
     "os": "Microsoft Windows NT 10.0.26200.0",
     "git": "2.55.0.windows.3",
@@ -60,6 +62,6 @@
     "T05": "PASS",
     "T06": "PASS",
     "T07": "PASS",
-    "T08": "PASS_LOCAL_PENDING_USER_PUBLISH"
+    "T08": "PASS"
   }
 }
