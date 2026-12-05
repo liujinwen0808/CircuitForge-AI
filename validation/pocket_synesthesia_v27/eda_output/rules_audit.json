@@ -1,0 +1,59 @@
+{
+  "design_name": "pocket_synesthesia_v27_carrier",
+  "revision": "v2.7_baseline_audit",
+  "passed": false,
+  "status": "FAIL",
+  "summary": {
+    "error_count": 1,
+    "warning_count": 2,
+    "total_bom_cost_cny": 64.07,
+    "power_rails": [
+      {
+        "name": "5V_SYS_IP5306",
+        "voltage_v": 5.0,
+        "peak_ma": 1337.0,
+        "max_ma": 2000.0
+      },
+      {
+        "name": "3V3_PERIPH_AP63203",
+        "voltage_v": 3.3,
+        "peak_ma": 800.0,
+        "max_ma": 2000.0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule_id": "PWR-005",
+      "category": "power",
+      "severity": "WARNING",
+      "message": "Dual USB power paths (MCU USB + charger/boost module) require verified backfeed isolation.",
+      "refs": [
+        "USB_VBUS",
+        "5V_SYS"
+      ],
+      "suggestion": "Add ideal diode / Schottky isolation or test board USB vs boost rail before assembly."
+    },
+    {
+      "rule_id": "PWR-008",
+      "category": "power",
+      "severity": "WARNING",
+      "message": "Battery max continuous charge/discharge rating is unverified; do not enable 2.4A fast charge or full-load draw yet.",
+      "refs": [
+        "BATTERY_CELL"
+      ],
+      "suggestion": "Confirm cell datasheet C-rate and measure IP5306 charge/load thermals first."
+    },
+    {
+      "rule_id": "MECH-002",
+      "category": "mechanical",
+      "severity": "ERROR",
+      "message": "Mechanical interference in zone 'under_esp32_low_profile_3mm': module 'GY-6500_IMU_4mm' height 4.0mm exceeds available clearance 3.0mm.",
+      "refs": [
+        "under_esp32_low_profile_3mm",
+        "GY-6500_IMU_4mm"
+      ],
+      "suggestion": "Relocate module outside the low-clearance overlap zone or increase standoff height."
+    }
+  ]
+}

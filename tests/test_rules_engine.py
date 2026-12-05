@@ -70,6 +70,55 @@ class TestRulesEngine(unittest.TestCase):
         for expected in ("GPIO-001", "GPIO-002", "GPIO-003", "I2C-001", "I2C-002", "PWR-001", "PWR-003", "BOM-001", "BOM-002", "BOM-003"):
             self.assertIn(expected, rule_ids)
 
+    def test_detects_v2_power_isolation_i2c_parallel_spi_and_mechanical_rules(self) -> None:
+        spec = {
+            "name": "v2_multi_subsystem_faults",
+            "i2c_buses": [
+                {
+                    "name": "I2C0",
+                    "logic_voltage_v": 3.3,
+                    "pullup_ohms": 4700,
+                    "carrier_pullups_populated": True,
+                    "module_onboard_pullups_ohms": [4700, 4700, 4700],
+                    "devices": [{"refdes": "U1", "part": "IMU", "address_7bit": "0x68"}],
+                }
+            ],
+            "spi_buses": [
+                {
+                    "name": "SPI2",
+                    "devices": [
+                        {"name": "LCD", "cs_pin": "GPIO4"},
+                        {"name": "TF", "cs_pin": "GPIO4"},
+                    ],
+                }
+            ],
+            "power_architecture": {
+                "isolated_3v3_rails_shorted": True,
+                "has_dual_usb_power_paths": True,
+                "usb_backfeed_protection_verified": False,
+                "dual_supply_selector_shorted": True,
+                "battery": {
+                    "energy_wh": 14.8,
+                    "usable_efficiency": 0.85,
+                    "target_runtime_hours": 6.0,
+                    "estimated_avg_power_w": 2.6,
+                    "max_charge_discharge_verified": False,
+                },
+            },
+            "mechanical": {
+                "target_max_thickness_mm": 35.0,
+                "z_stack_mm": [{"part": "stack", "thickness_mm": 38.1}],
+                "clearance_checks": [
+                    {"zone": "under_mcu", "module": "GY-6500", "available_height_mm": 3.0, "module_height_mm": 4.0}
+                ],
+            },
+        }
+        res = evaluate_design(spec)
+        self.assertFalse(res["passed"])
+        rule_ids = {f["rule_id"] for f in res["findings"]}
+        for expected in ("I2C-005", "BUS-001", "BUS-002", "PWR-004", "PWR-005", "PWR-006", "PWR-007", "PWR-008", "MECH-001", "MECH-002"):
+            self.assertIn(expected, rule_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

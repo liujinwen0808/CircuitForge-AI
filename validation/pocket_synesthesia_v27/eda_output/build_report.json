@@ -1,0 +1,642 @@
+{
+  "timestamp": "2026-12-05T05:40:52.886920+00:00",
+  "blueprint": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\blueprint.json",
+  "slug": "pocket-synesthesia-v27-carrier-20261205-134052",
+  "rules_audit": {
+    "design_name": "pocket_synesthesia_v27_carrier",
+    "revision": "v2.7_baseline_audit",
+    "passed": false,
+    "status": "FAIL",
+    "summary": {
+      "error_count": 1,
+      "warning_count": 2,
+      "total_bom_cost_cny": 64.07,
+      "power_rails": [
+        {
+          "name": "5V_SYS_IP5306",
+          "voltage_v": 5.0,
+          "peak_ma": 1337.0,
+          "max_ma": 2000.0
+        },
+        {
+          "name": "3V3_PERIPH_AP63203",
+          "voltage_v": 3.3,
+          "peak_ma": 800.0,
+          "max_ma": 2000.0
+        }
+      ]
+    },
+    "findings": [
+      {
+        "rule_id": "PWR-005",
+        "category": "power",
+        "severity": "WARNING",
+        "message": "Dual USB power paths (MCU USB + charger/boost module) require verified backfeed isolation.",
+        "refs": [
+          "USB_VBUS",
+          "5V_SYS"
+        ],
+        "suggestion": "Add ideal diode / Schottky isolation or test board USB vs boost rail before assembly."
+      },
+      {
+        "rule_id": "PWR-008",
+        "category": "power",
+        "severity": "WARNING",
+        "message": "Battery max continuous charge/discharge rating is unverified; do not enable 2.4A fast charge or full-load draw yet.",
+        "refs": [
+          "BATTERY_CELL"
+        ],
+        "suggestion": "Confirm cell datasheet C-rate and measure IP5306 charge/load thermals first."
+      },
+      {
+        "rule_id": "MECH-002",
+        "category": "mechanical",
+        "severity": "ERROR",
+        "message": "Mechanical interference in zone 'under_esp32_low_profile_3mm': module 'GY-6500_IMU_4mm' height 4.0mm exceeds available clearance 3.0mm.",
+        "refs": [
+          "under_esp32_low_profile_3mm",
+          "GY-6500_IMU_4mm"
+        ],
+        "suggestion": "Relocate module outside the low-clearance overlap zone or increase standoff height."
+      }
+    ]
+  },
+  "schematic": {
+    "projUuid": "05125c5b2e4decd4f2dce30a000b9ae1c818686612c51ad722a80cc473e40c4d",
+    "schUuid": "04282e123ac9ff71",
+    "pageUuid": "118468ea1706411e",
+    "pcbUuid": "2930c7a260c50782",
+    "boardName": "Board1",
+    "placedCount": 38,
+    "wireCountCreated": 145,
+    "labelCountCreated": 145,
+    "placedRecords": [
+      {
+        "ref": "J_IP5306",
+        "lcsc": "C124378",
+        "partName": "B-2100S04P-A110",
+        "primitiveId": "da80578a9fb5b67c",
+        "pinCount": 4,
+        "wiredPins": 4
+      },
+      {
+        "ref": "U_BUCK",
+        "lcsc": "C780769",
+        "partName": "AP63203WU-7",
+        "primitiveId": "a2b02e525e0b8a98",
+        "pinCount": 6,
+        "wiredPins": 6
+      },
+      {
+        "ref": "L_BUCK",
+        "lcsc": "C408409",
+        "partName": "MWSA0503S-3R3MT",
+        "primitiveId": "fdeca8afd185dda9",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_BUCK_EN",
+        "lcsc": "C25803",
+        "partName": "0603WAF1003T5E",
+        "primitiveId": "ff09844e80bac082",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_BST",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "900222dbf4ef21c8",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_IN1",
+        "lcsc": "C19702",
+        "partName": "CL10A106KP8NNNC",
+        "primitiveId": "c8330d771fec3def",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_IN2",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "cad5ee9c1f1fcc8b",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_OUT1",
+        "lcsc": "C59461",
+        "partName": "CL10A226MQ8NRNC",
+        "primitiveId": "bb4252ab0f149eac",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_OUT2",
+        "lcsc": "C59461",
+        "partName": "CL10A226MQ8NRNC",
+        "primitiveId": "1b7c95779639aaf8",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "Q_ADC_P",
+        "lcsc": "C15127",
+        "partName": "AO3401A_P",
+        "primitiveId": "d32f6269ad48211a",
+        "pinCount": 3,
+        "wiredPins": 3
+      },
+      {
+        "ref": "R_ADC_PU",
+        "lcsc": "C25803",
+        "partName": "0603WAF1003T5E",
+        "primitiveId": "3b247e8d47e8cd90",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "Q_ADC_N",
+        "lcsc": "C20917",
+        "partName": "AO3400A_C20917",
+        "primitiveId": "96ffed7ba98734db",
+        "pinCount": 3,
+        "wiredPins": 3
+      },
+      {
+        "ref": "R_ADC_TOP",
+        "lcsc": "C25803",
+        "partName": "0603WAF1003T5E",
+        "primitiveId": "6c8a8bc2180f8f9d",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_ADC_BOT",
+        "lcsc": "C25803",
+        "partName": "0603WAF1003T5E",
+        "primitiveId": "f245b45ade7b3f5b",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_ADC",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "da8042b5827e4ab9",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "U_LVL",
+        "lcsc": "C2675829",
+        "partName": "SN74AHCT1G125DBVT",
+        "primitiveId": "a4ec5b059be5f115",
+        "pinCount": 5,
+        "wiredPins": 5
+      },
+      {
+        "ref": "C_LVL",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "c26ca883d11acddf",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_RGB",
+        "lcsc": "C23138",
+        "partName": "0603WAF3300T5E",
+        "primitiveId": "4a3c0330533258a3",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "J_RGB",
+        "lcsc": "C124376",
+        "partName": "B-2100S03P-A110",
+        "primitiveId": "45e9d73af7cb805c",
+        "pinCount": 3,
+        "wiredPins": 3
+      },
+      {
+        "ref": "J_MCU_L",
+        "lcsc": "C49423294",
+        "partName": "B-2100S22P-A110",
+        "primitiveId": "6ad7885215bfb2bd",
+        "pinCount": 22,
+        "wiredPins": 17
+      },
+      {
+        "ref": "J_MCU_R",
+        "lcsc": "C49423294",
+        "partName": "B-2100S22P-A110",
+        "primitiveId": "d3d55eb90011f743",
+        "pinCount": 22,
+        "wiredPins": 12
+      },
+      {
+        "ref": "J_LCD",
+        "lcsc": "C124381",
+        "partName": "B-2100S08P-A110",
+        "primitiveId": "ead05ca7056d14fc",
+        "pinCount": 8,
+        "wiredPins": 8
+      },
+      {
+        "ref": "J_TF",
+        "lcsc": "C124380",
+        "partName": "B-2100S06P-A110",
+        "primitiveId": "cb4d7747747beba0",
+        "pinCount": 6,
+        "wiredPins": 6
+      },
+      {
+        "ref": "R_LCD_CS",
+        "lcsc": "C25804",
+        "partName": "0603WAF1002T5E",
+        "primitiveId": "a09a6f7efdb15819",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_TF_CS",
+        "lcsc": "C25804",
+        "partName": "0603WAF1002T5E",
+        "primitiveId": "5de34a9a463477b2",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "Q_BL",
+        "lcsc": "C20917",
+        "partName": "AO3400A_C20917",
+        "primitiveId": "7301c68789b84111",
+        "pinCount": 3,
+        "wiredPins": 3
+      },
+      {
+        "ref": "R_BL_G",
+        "lcsc": "C22775",
+        "partName": "0603WAF1000T5E",
+        "primitiveId": "e166f050026bf4ea",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_BL_PD",
+        "lcsc": "C25804",
+        "partName": "0603WAF1002T5E",
+        "primitiveId": "688639b04b285fc4",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "J_IMU",
+        "lcsc": "C124378",
+        "partName": "B-2100S04P-A110",
+        "primitiveId": "80a140def5f8858a",
+        "pinCount": 4,
+        "wiredPins": 4
+      },
+      {
+        "ref": "J_HAPTIC",
+        "lcsc": "C124378",
+        "partName": "B-2100S04P-A110",
+        "primitiveId": "72f7dd7e94c3966a",
+        "pinCount": 4,
+        "wiredPins": 4
+      },
+      {
+        "ref": "J_TOF1",
+        "lcsc": "C124380",
+        "partName": "B-2100S06P-A110",
+        "primitiveId": "a154174a8cdcc699",
+        "pinCount": 6,
+        "wiredPins": 6
+      },
+      {
+        "ref": "J_MCP",
+        "lcsc": "C124379",
+        "partName": "B-2100S05P-A110",
+        "primitiveId": "a73ad74e65904ae6",
+        "pinCount": 5,
+        "wiredPins": 5
+      },
+      {
+        "ref": "R_I2C_SDA",
+        "lcsc": "C23162",
+        "partName": "0603WAF4701T5E",
+        "primitiveId": "6dc0e4af3e47ef2c",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_I2C_SCL",
+        "lcsc": "C23162",
+        "partName": "0603WAF4701T5E",
+        "primitiveId": "71100f8e046ed254",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "J_MIC",
+        "lcsc": "C124379",
+        "partName": "B-2100S05P-A110",
+        "primitiveId": "b4b17278162406db",
+        "pinCount": 5,
+        "wiredPins": 5
+      },
+      {
+        "ref": "J_AMP",
+        "lcsc": "C124380",
+        "partName": "B-2100S06P-A110",
+        "primitiveId": "34395a452d83e6d4",
+        "pinCount": 6,
+        "wiredPins": 6
+      },
+      {
+        "ref": "J_AMP_PWR",
+        "lcsc": "C124376",
+        "partName": "B-2100S03P-A110",
+        "primitiveId": "388e611e657d4654",
+        "pinCount": 3,
+        "wiredPins": 3
+      },
+      {
+        "ref": "J_TOF2",
+        "lcsc": "C124378",
+        "partName": "B-2100S04P-A110",
+        "primitiveId": "7d1a27e44c7f368f",
+        "pinCount": 4,
+        "wiredPins": 4
+      }
+    ]
+  },
+  "pcb": {
+    "imported": true,
+    "outlineCreated": true,
+    "outlineError": null,
+    "boardSizeMil": [
+      3464.57,
+      2283.46
+    ],
+    "footprintCount": 38,
+    "movedCount": 38,
+    "pcbFootprints": [
+      {
+        "ref": "C_ADC",
+        "pid": "fb9061315fc25a7b",
+        "positioned": true
+      },
+      {
+        "ref": "C_BST",
+        "pid": "430e82f21c4664c8",
+        "positioned": true
+      },
+      {
+        "ref": "C_IN1",
+        "pid": "5580af55f141ae70",
+        "positioned": true
+      },
+      {
+        "ref": "C_IN2",
+        "pid": "31fea74f059a1438",
+        "positioned": true
+      },
+      {
+        "ref": "C_LVL",
+        "pid": "78072ec6b7a88d5a",
+        "positioned": true
+      },
+      {
+        "ref": "C_OUT1",
+        "pid": "d8efe6f062456df3",
+        "positioned": true
+      },
+      {
+        "ref": "C_OUT2",
+        "pid": "86fdd101159afad5",
+        "positioned": true
+      },
+      {
+        "ref": "J_AMP",
+        "pid": "9cece0b013153eb7",
+        "positioned": true
+      },
+      {
+        "ref": "J_AMP_PWR",
+        "pid": "59bb3f12e2c64b90",
+        "positioned": true
+      },
+      {
+        "ref": "J_HAPTIC",
+        "pid": "b637d6fa8fcf1dd2",
+        "positioned": true
+      },
+      {
+        "ref": "J_IMU",
+        "pid": "b47d8fd0b7639cca",
+        "positioned": true
+      },
+      {
+        "ref": "J_IP5306",
+        "pid": "964bfe27c38f5eca",
+        "positioned": true
+      },
+      {
+        "ref": "J_LCD",
+        "pid": "c92bc9a5edbd224d",
+        "positioned": true
+      },
+      {
+        "ref": "J_MCP",
+        "pid": "5a457996eba6f506",
+        "positioned": true
+      },
+      {
+        "ref": "J_MCU_L",
+        "pid": "2bc3e80767bdd2c1",
+        "positioned": true
+      },
+      {
+        "ref": "J_MCU_R",
+        "pid": "bb118b2897cc49c0",
+        "positioned": true
+      },
+      {
+        "ref": "J_MIC",
+        "pid": "168d228219f29ff2",
+        "positioned": true
+      },
+      {
+        "ref": "J_RGB",
+        "pid": "6946f59e27daa236",
+        "positioned": true
+      },
+      {
+        "ref": "J_TF",
+        "pid": "06771f77f04e8ef5",
+        "positioned": true
+      },
+      {
+        "ref": "J_TOF1",
+        "pid": "76d95f0761fca8fc",
+        "positioned": true
+      },
+      {
+        "ref": "J_TOF2",
+        "pid": "81b99e5c018e5c0d",
+        "positioned": true
+      },
+      {
+        "ref": "L_BUCK",
+        "pid": "c0ae17f08faab8dc",
+        "positioned": true
+      },
+      {
+        "ref": "Q_ADC_N",
+        "pid": "7822d2d3edff04c5",
+        "positioned": true
+      },
+      {
+        "ref": "Q_ADC_P",
+        "pid": "8b6c611a3cd4cd07",
+        "positioned": true
+      },
+      {
+        "ref": "Q_BL",
+        "pid": "61ed88af2b958532",
+        "positioned": true
+      },
+      {
+        "ref": "R_ADC_BOT",
+        "pid": "dc69ac0c51b7abad",
+        "positioned": true
+      },
+      {
+        "ref": "R_ADC_PU",
+        "pid": "449656d57367c40b",
+        "positioned": true
+      },
+      {
+        "ref": "R_ADC_TOP",
+        "pid": "1eef8bd67554cce9",
+        "positioned": true
+      },
+      {
+        "ref": "R_BL_G",
+        "pid": "45ba1a433bb55ed5",
+        "positioned": true
+      },
+      {
+        "ref": "R_BL_PD",
+        "pid": "3a078df8ba85249e",
+        "positioned": true
+      },
+      {
+        "ref": "R_BUCK_EN",
+        "pid": "9df662d9708dd65d",
+        "positioned": true
+      },
+      {
+        "ref": "R_I2C_SCL",
+        "pid": "64881c37d7dd92a3",
+        "positioned": true
+      },
+      {
+        "ref": "R_I2C_SDA",
+        "pid": "27819c169e579ac1",
+        "positioned": true
+      },
+      {
+        "ref": "R_LCD_CS",
+        "pid": "2061aca5f6208a13",
+        "positioned": true
+      },
+      {
+        "ref": "R_RGB",
+        "pid": "01d6f7f71f2182ad",
+        "positioned": true
+      },
+      {
+        "ref": "R_TF_CS",
+        "pid": "9273b529841e6dbf",
+        "positioned": true
+      },
+      {
+        "ref": "U_BUCK",
+        "pid": "09ef8083a34010bf",
+        "positioned": true
+      },
+      {
+        "ref": "U_LVL",
+        "pid": "65936c2a09d0bab4",
+        "positioned": true
+      }
+    ]
+  },
+  "artifacts": {
+    "schematic_png": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\schematic.png",
+      "original_name": "pocket-synesthesia-v27-carrier-20261205-134052_schematic.png",
+      "size_bytes": 773341
+    },
+    "bom_csv": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\bom.csv",
+      "original_name": "pocket-synesthesia-v27-carrier-20261205-134052_bom.csv",
+      "size_bytes": 3542
+    },
+    "netlist": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\netlist.net",
+      "original_name": "pocket-synesthesia-v27-carrier-20261205-134052_netlist.net",
+      "size_bytes": 53769
+    },
+    "sch_drc": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\sch_drc.json",
+      "finding_count": 56
+    },
+    "pcb_png": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\pcb_preview.png",
+      "original_name": "pocket-synesthesia-v27-carrier-20261205-134052_pcb.png",
+      "size_bytes": 409515
+    },
+    "gerber_zip": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\gerber.zip",
+      "original_name": "pocket-synesthesia-v27-carrier-20261205-134052_gerber",
+      "size_bytes": 51257
+    },
+    "cpl_csv": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\cpl.csv",
+      "original_name": "pocket-synesthesia-v27-carrier-20261205-134052_cpl",
+      "size_bytes": 16146
+    },
+    "pcb_drc": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\pcb_drc.json"
+    }
+  },
+  "session_id": "a2f97056-887a-4d3f-96de-ad535eb977ce",
+  "project_uuid": "05125c5b2e4decd4f2dce30a000b9ae1c818686612c51ad722a80cc473e40c4d",
+  "close_session": {
+    "ok": true,
+    "value": {
+      "sessionId": "a2f97056-887a-4d3f-96de-ad535eb977ce",
+      "status": "closed",
+      "headless": false
+    },
+    "logs": [],
+    "durationMs": 7
+  }
+}

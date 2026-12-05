@@ -17,6 +17,7 @@ auth.json
 .circuitforge/locks/
 .circuitforge/snapshots/
 .circuitforge/tmp/
+.circuitforge/builds/
 
 # Backups of machine-global user configs (may contain user paths/settings)
 evidence/backups/*_config.toml

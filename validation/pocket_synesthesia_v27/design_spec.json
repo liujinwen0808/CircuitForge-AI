@@ -1,0 +1,148 @@
+{
+  "name": "pocket_synesthesia_v27_carrier",
+  "revision": "v2.7_baseline_audit",
+  "external_validation_project": true,
+  "description": "Pocket Synesthesia V2.7 掌上触觉终端 88x58mm 双层载板工程规格（外部真实硬件验证样本）",
+  "mcu": {
+    "part": "ESP32-S3-N16R8 (YD-ESP32-23 2022-V1.3)",
+    "input_only_pins": [],
+    "strapping_pins": ["GPIO0", "GPIO3", "GPIO45", "GPIO46"],
+    "reserved_pins": [
+      "GPIO19", "GPIO20",
+      "GPIO26", "GPIO27", "GPIO28", "GPIO29", "GPIO30", "GPIO31", "GPIO32",
+      "GPIO35", "GPIO36", "GPIO37",
+      "GPIO43", "GPIO44",
+      "GPIO48"
+    ]
+  },
+  "gpio_allocations": [
+    {"pin": "GPIO1", "signal": "BAT_ADC_DIV", "direction": "input"},
+    {"pin": "GPIO2", "signal": "MCP23017_INTA", "direction": "input"},
+    {"pin": "GPIO4", "signal": "LCD_CS", "direction": "output"},
+    {"pin": "GPIO5", "signal": "LCD_DC", "direction": "output"},
+    {"pin": "GPIO6", "signal": "LCD_RES", "direction": "output"},
+    {"pin": "GPIO7", "signal": "WS2812_DATA", "direction": "output"},
+    {"pin": "GPIO8", "signal": "I2C_SDA", "direction": "io", "shared_bus": "I2C0"},
+    {"pin": "GPIO9", "signal": "I2C_SCL", "direction": "open_drain", "shared_bus": "I2C0"},
+    {"pin": "GPIO10", "signal": "TF_CS", "direction": "output"},
+    {"pin": "GPIO11", "signal": "SPI_MOSI", "direction": "output", "shared_bus": "SPI2"},
+    {"pin": "GPIO12", "signal": "SPI_SCLK", "direction": "output", "shared_bus": "SPI2"},
+    {"pin": "GPIO13", "signal": "SPI_MISO", "direction": "input", "shared_bus": "SPI2"},
+    {"pin": "GPIO14", "signal": "INMP441_BCLK", "direction": "output"},
+    {"pin": "GPIO15", "signal": "INMP441_WS", "direction": "output"},
+    {"pin": "GPIO16", "signal": "INMP441_DATA", "direction": "input"},
+    {"pin": "GPIO17", "signal": "MAX98357A_BCLK", "direction": "output"},
+    {"pin": "GPIO18", "signal": "MAX98357A_LRCLK", "direction": "output"},
+    {"pin": "GPIO21", "signal": "MAX98357A_DIN", "direction": "output"},
+    {"pin": "GPIO38", "signal": "MAX98357A_SD_MODE", "direction": "output"},
+    {"pin": "GPIO39", "signal": "DL1B_XSHUT", "direction": "output"},
+    {"pin": "GPIO40", "signal": "DL1B_INT", "direction": "input"},
+    {"pin": "GPIO41", "signal": "TOF2_UART_TX", "direction": "output"},
+    {"pin": "GPIO42", "signal": "TOF2_UART_RX", "direction": "input"},
+    {"pin": "GPIO47", "signal": "LCD_BL_PWM", "direction": "output"}
+  ],
+  "i2c_buses": [
+    {
+      "name": "I2C0_3V3",
+      "logic_voltage_v": 3.3,
+      "pullup_ohms": 4700,
+      "carrier_pullups_populated": false,
+      "module_onboard_pullups_ohms": [4700, 10000, 4700, 10000],
+      "devices": [
+        {"refdes": "M_IMU", "part": "GY-6500", "address_7bit": "0x68"},
+        {"refdes": "M_HAPTIC", "part": "DRV2605L", "address_7bit": "0x5A"},
+        {"refdes": "M_TOF1", "part": "DL1B", "address_7bit": "0x29"},
+        {"refdes": "M_IOEXP", "part": "MCP23017_HW839", "address_7bit": "0x20"}
+      ]
+    }
+  ],
+  "spi_buses": [
+    {
+      "name": "SPI2_3V3",
+      "devices": [
+        {"name": "ST7789_LCD", "cs_pin": "GPIO4", "cs_pullup_ohms": 10000},
+        {"name": "MICRO_TF_CARD", "cs_pin": "GPIO10", "cs_pullup_ohms": 10000}
+      ]
+    }
+  ],
+  "power_rails": [
+    {
+      "name": "5V_SYS_IP5306",
+      "vin_v": 3.7,
+      "voltage_v": 5.0,
+      "regulator_type": "boost",
+      "max_current_ma": 2000.0,
+      "derating_ratio": 0.8,
+      "loads": [
+        {"name": "ESP32_S3_BOARD_5V_IN", "typical_ma": 160.0, "peak_ma": 450.0},
+        {"name": "WS2812_20LED_AND_AHCT1G125", "typical_ma": 80.0, "peak_ma": 300.0},
+        {"name": "AP63203_3V3_BUCK_INPUT_EQUIV", "typical_ma": 220.0, "peak_ma": 587.0}
+      ]
+    },
+    {
+      "name": "3V3_PERIPH_AP63203",
+      "vin_v": 5.0,
+      "voltage_v": 3.3,
+      "regulator_type": "buck",
+      "max_current_ma": 2000.0,
+      "derating_ratio": 0.8,
+      "loads": [
+        {"name": "ST7789_IPS_AND_BL", "typical_ma": 80.0, "peak_ma": 120.0},
+        {"name": "MICRO_TF_WRITE", "typical_ma": 30.0, "peak_ma": 150.0},
+        {"name": "GY6500_DL1B_MCP23017_INMP441", "typical_ma": 30.0, "peak_ma": 60.0},
+        {"name": "DRV2605L_LRA_ACTUATOR", "typical_ma": 50.0, "peak_ma": 180.0},
+        {"name": "MAX98357A_8OHM_3V3_LIMITED", "typical_ma": 90.0, "peak_ma": 290.0}
+      ]
+    }
+  ],
+  "power_architecture": {
+    "isolated_3v3_rails_shorted": false,
+    "has_dual_usb_power_paths": true,
+    "usb_backfeed_protection_verified": false,
+    "dual_supply_selector_shorted": false,
+    "battery": {
+      "model": "Liliangda 124065 4000mAh 3.7V",
+      "energy_wh": 14.8,
+      "usable_efficiency": 0.85,
+      "target_runtime_hours": 6.0,
+      "estimated_avg_power_w": 1.95,
+      "max_charge_discharge_verified": false
+    }
+  },
+  "mechanical": {
+    "pcb_size_mm": [88.0, 58.0],
+    "target_max_thickness_mm": 35.0,
+    "z_stack_mm": [
+      {"part": "124065_battery", "thickness_mm": 15.0},
+      {"part": "carrier_pcb_2layer", "thickness_mm": 1.6},
+      {"part": "low_profile_gap_target", "thickness_mm": 3.0},
+      {"part": "esp32_s3_devboard", "thickness_mm": 5.0},
+      {"part": "st7789_display_est", "thickness_mm": 2.5},
+      {"part": "enclosure_front_back_walls", "thickness_mm": 3.0},
+      {"part": "insulation_and_tolerance", "thickness_mm": 2.0}
+    ],
+    "clearance_checks": [
+      {"zone": "under_esp32_low_profile_3mm", "module": "GY-6500_IMU_4mm", "available_height_mm": 3.0, "module_height_mm": 4.0}
+    ]
+  },
+  "bom_constraints": {
+    "max_total_cost_cny": 75.0,
+    "forbidden_parts": [],
+    "min_passive_package": "0603",
+    "max_extended_library_parts": 12
+  },
+  "bom": [
+    {"refdes": "M_LCD", "part": "ST7789-2.0-IPS", "qty": 1, "unit_cost_cny": 23.0, "package": "MODULE", "jlc_library_tier": "extended"},
+    {"refdes": "M_KEY7", "part": "7KEY-MODULE", "qty": 1, "unit_cost_cny": 4.3, "package": "MODULE", "jlc_library_tier": "extended"},
+    {"refdes": "M_AMP", "part": "MAX98357A-MODULE", "qty": 1, "unit_cost_cny": 7.0, "package": "MODULE", "jlc_library_tier": "extended"},
+    {"refdes": "SPK1", "part": "1410-8OHM-1W", "qty": 1, "unit_cost_cny": 3.0, "package": "WIRE", "jlc_library_tier": "extended"},
+    {"refdes": "M_TF", "part": "MICRO-TF-MODULE", "qty": 1, "unit_cost_cny": 3.77, "package": "MODULE", "jlc_library_tier": "extended"},
+    {"refdes": "U_BUCK", "part": "AP63203WU-7+PASSIVES", "qty": 1, "unit_cost_cny": 6.0, "package": "SOT-23-6", "jlc_library_tier": "extended"},
+    {"refdes": "U_LVL", "part": "SN74AHCT1G125DBVT", "qty": 1, "unit_cost_cny": 2.0, "package": "SOT-23-5", "jlc_library_tier": "extended"},
+    {"refdes": "R/C_PASSIVES", "part": "SMD-0805-0603-KIT", "qty": 1, "unit_cost_cny": 5.0, "package": "0603", "jlc_library_tier": "basic"},
+    {"refdes": "SW_KEY", "part": "IP5306-KEY-SWITCH", "qty": 1, "unit_cost_cny": 1.0, "package": "SMD", "jlc_library_tier": "basic"},
+    {"refdes": "C_BULK", "part": "BULK-DECOUPLE-CAPS", "qty": 1, "unit_cost_cny": 2.0, "package": "0805", "jlc_library_tier": "basic"},
+    {"refdes": "J_HDRS", "part": "2.54MM-HEADERS-WIRES", "qty": 1, "unit_cost_cny": 5.0, "package": "TH", "jlc_library_tier": "basic"},
+    {"refdes": "MISC", "part": "AUX-MOSFET-SHOTTKY", "qty": 1, "unit_cost_cny": 2.0, "package": "SOT-23", "jlc_library_tier": "basic"}
+  ]
+}

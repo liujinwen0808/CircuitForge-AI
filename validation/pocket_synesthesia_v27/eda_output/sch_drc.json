@@ -1,0 +1,688 @@
+[
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "8cc8badc2e1cf513",
+        "sheet": "118468ea1706411e",
+        "name": "$1N3"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "cf92ff1dc3205673",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "02553ec70439ba12",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "a4723309c1791333",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "86243c8be0d0ca66",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "2e1c031aa086ba01",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "6d5cc3d466d89b7a",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "9e1b38eafd8cdcb0",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "2afd4889d7dc3b9f",
+        "sheet": "118468ea1706411e",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "69dfc662022a7cba",
+        "sheet": "118468ea1706411e",
+        "name": "LCD_CS"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "9fb79cc38346cdfb",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "762067690756c47d",
+        "sheet": "118468ea1706411e",
+        "name": "TF_CS"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "585237341ab19a08",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "fc4f62612d1b41b0",
+        "sheet": "118468ea1706411e",
+        "name": "LCD_BL_K"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "ae7ab81a02b71439",
+        "sheet": "118468ea1706411e",
+        "name": "LCD_BL_GATE"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "b874ac2417c94968",
+        "sheet": "118468ea1706411e",
+        "name": "$1N100"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "d7bf276f6c67d422",
+        "sheet": "118468ea1706411e",
+        "name": "LCD_BL_GATE"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "240693b6e53a8218",
+        "sheet": "118468ea1706411e",
+        "name": "LCD_BL_PWM"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "077e7193afda819f",
+        "sheet": "118468ea1706411e",
+        "name": "$1N103"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "4a765be117f167ed",
+        "sheet": "118468ea1706411e",
+        "name": "LCD_BL_GATE"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "9ff5bd616a5fae79",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "33627a57165629b3",
+        "sheet": "118468ea1706411e",
+        "name": "$1N106"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "2bd77c369684bf86",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SCL"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "c260340589163575",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SDA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "a639980e9b23b15a",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "86ad2dc0cd9ee62c",
+        "sheet": "118468ea1706411e",
+        "name": "$1N110"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "349c1708796ffec5",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SCL"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "8e2bdd2309b24528",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SDA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "afe133f02a96624f",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "610bfde221dacd95",
+        "sheet": "118468ea1706411e",
+        "name": "$1N114"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "692342d13012b1bd",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SCL"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "f28eabeea33ad0ac",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SDA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "6a8285e10a6b8797",
+        "sheet": "118468ea1706411e",
+        "name": "DL1B_XSHUT"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "a83068c30d537774",
+        "sheet": "118468ea1706411e",
+        "name": "DL1B_INT"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "7784240ec63d5911",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "998a38af35217743",
+        "sheet": "118468ea1706411e",
+        "name": "$1N120"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "572203837a883797",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SCL"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "9c209b025166fa30",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SDA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "03c352fdf57221ea",
+        "sheet": "118468ea1706411e",
+        "name": "MCP23017_INTA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "c53a91bfdd73f088",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SDA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "2f69271d135ac913",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "bff31846fdb7cd47",
+        "sheet": "118468ea1706411e",
+        "name": "I2C_SCL"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "ee796bdcc01d834b",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "3b76c2029c29fb1b",
+        "sheet": "118468ea1706411e",
+        "name": "3V3_PERIPH"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "ea88fe3eb77f51a0",
+        "sheet": "118468ea1706411e",
+        "name": "$1N129"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "14c54d2dace6c97b",
+        "sheet": "118468ea1706411e",
+        "name": "INMP441_BCLK"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "3bb122c31434aeae",
+        "sheet": "118468ea1706411e",
+        "name": "INMP441_WS"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "ca4ff9ad2b0251aa",
+        "sheet": "118468ea1706411e",
+        "name": "INMP441_DATA"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "19422d6d449974b5",
+        "sheet": "118468ea1706411e",
+        "name": "AMP_VDD_SEL"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "988115eedcfc744b",
+        "sheet": "118468ea1706411e",
+        "name": "$1N134"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "44acf5b346de9571",
+        "sheet": "118468ea1706411e",
+        "name": "MAX98357A_BCLK"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "97dde506b9aec59f",
+        "sheet": "118468ea1706411e",
+        "name": "MAX98357A_LRCLK"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "cef6d0b3ea38c302",
+        "sheet": "118468ea1706411e",
+        "name": "MAX98357A_DIN"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "14ad100cf3f48a33",
+        "sheet": "118468ea1706411e",
+        "name": "MAX98357A_SD_MODE"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "ATTRMATCHCODE",
+    "primitives": [
+      {
+        "primitiveId": "d32f6269ad48211a",
+        "sheet": "118468ea1706411e",
+        "name": "Q_ADC_P($1I17)"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+      {
+        "primitiveId": "6ad7885215bfb2bd-e35",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_L.14"
+      },
+      {
+        "primitiveId": "6ad7885215bfb2bd-e39",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_L.13"
+      },
+      {
+        "primitiveId": "6ad7885215bfb2bd-e79",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_L.3"
+      },
+      {
+        "primitiveId": "6ad7885215bfb2bd-e83",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_L.2"
+      },
+      {
+        "primitiveId": "6ad7885215bfb2bd-e87",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_L.1"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e11",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.20"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e15",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.19"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e27",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.16"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e31",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.15"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e35",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.14"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e39",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.13"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e43",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.12"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e47",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.11"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e79",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.3"
+      },
+      {
+        "primitiveId": "d3d55eb90011f743-e83",
+        "sheet": "118468ea1706411e",
+        "name": "J_MCU_R.2"
+      }
+    ]
+  }
+]

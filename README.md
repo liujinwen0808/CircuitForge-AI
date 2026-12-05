@@ -112,5 +112,6 @@ python scripts\run_eda_acceptance.py
 
 ## 现有限制与后续计划
 1. 当前应用层互斥锁尚未封装为强制统一的 MCP 代理网关，多客户端直连 stdio 时依赖操作规范避免并发写。
-2. 当前 T04 已完成原理图 PNG / BOM / Protel2 网表 / 原理图 DRC 真实导出，PCB 自动布局布线与 Gerber/3D STEP 导出将在下一阶段（CF-007/CF-008）基于官方 PCB API 接入。
-3. 公开 GitHub 仓库推送、演示视频录制与 OSHWHub 正式报名均须由用户本人确认后执行。
+2. 已上线声明式原理图 + PCB 自动综合引擎（[`core/eda_builder.py`](./core/eda_builder.py) + [`scripts/build_case.py`](./scripts/build_case.py)），支持确定性规则拦截、立创真实料号放置、引脚自动引出、原理图转 PCB、圆角板框绘制、机械分区排布，以及 PNG / BOM / Protel2 网表 / Gerber ZIP / CPL 坐标 / 原理图与 PCB DRC 全套导出；自动布线与铜皮优化将在下一阶段深化。
+3. **外部实物硬件验证样本**：[`validation/pocket_synesthesia_v27/`](./validation/pocket_synesthesia_v27/) 收录了使用本工具对独立外部项目 *Pocket Synesthesia V2.7*（38 颗器件、88×58 mm 载板）执行的规则审计与首版原理图/PCB 综合实测（严格声明：该外部项目仅作真实工程验证样本，不冒充赛事新立项作品）。
+4. 演示视频录制与多厂商模型兼容性对比矩阵将于后续迭代补齐并持续推送。

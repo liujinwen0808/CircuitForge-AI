@@ -127,6 +127,29 @@ def check_i2c(spec: dict[str, Any]) -> list[Finding]:
                 )
             )
 
+        # I2C-005: Equivalent parallel pull-up check across breakout modules with onboard pull-ups
+        parallel_ohms = [float(r) for r in bus.get("module_onboard_pullups_ohms", []) if float(r) > 0]
+        if pullups and bus.get("carrier_pullups_populated", True):
+            parallel_ohms.append(float(pullups))
+        if len(parallel_ohms) > 1:
+            r_eq = 1.0 / sum(1.0 / r for r in parallel_ohms)
+            vdd = float(bus.get("logic_voltage_v", 3.3))
+            sink_ma = (vdd / r_eq) * 1000.0
+            if r_eq < 1500.0 or sink_ma > 3.0:
+                findings.append(
+                    Finding(
+                        rule_id="I2C-005",
+                        category="i2c",
+                        severity="WARNING",
+                        message=(
+                            f"I2C bus '{bus_name}' parallel pull-up R_eq={r_eq:.0f} ohm across {len(parallel_ohms)} resistors "
+                            f"(sink={sink_ma:.2f}mA @ {vdd}V); too stiff (<1.5k ohm)."
+                        ),
+                        refs=[bus_name],
+                        suggestion="Depopulate redundant breakout pull-ups or leave carrier pull-ups DNP so R_eq stays 2.2k–4.7k.",
+                    )
+                )
+
         addr_map: dict[int, list[str]] = {}
         for dev in bus.get("devices", []):
             addr = _parse_i2c_addr(dev["address_7bit"])
@@ -305,12 +328,161 @@ def check_bom(spec: dict[str, Any]) -> list[Finding]:
     return findings
 
 
+def check_power_safety_and_runtime(spec: dict[str, Any]) -> list[Finding]:
+    """Check rail isolation, USB backfeed protection, dual-rail jumper rules, and battery runtime."""
+    findings: list[Finding] = []
+    ps = spec.get("power_architecture", {})
+    if not ps:
+        return findings
+
+    if ps.get("isolated_3v3_rails_shorted", False):
+        findings.append(
+            Finding(
+                rule_id="PWR-004",
+                category="power",
+                severity="ERROR",
+                message="Onboard MCU 3.3V regulator output is shorted in parallel with external 3V3_PERIPH rail.",
+                refs=["3V3_MCU", "3V3_PERIPH"],
+                suggestion="Keep 3V3_MCU and 3V3_PERIPH strictly isolated; share GND only.",
+            )
+        )
+    if ps.get("has_dual_usb_power_paths", False) and not ps.get("usb_backfeed_protection_verified", False):
+        findings.append(
+            Finding(
+                rule_id="PWR-005",
+                category="power",
+                severity="WARNING",
+                message="Dual USB power paths (MCU USB + charger/boost module) require verified backfeed isolation.",
+                refs=["USB_VBUS", "5V_SYS"],
+                suggestion="Add ideal diode / Schottky isolation or test board USB vs boost rail before assembly.",
+            )
+        )
+    if ps.get("dual_supply_selector_shorted", False):
+        findings.append(
+            Finding(
+                rule_id="PWR-007",
+                category="power",
+                severity="ERROR",
+                message="Dual-supply selector (e.g. 3.3V / 5V amp rail) has both pads bridged simultaneously.",
+                refs=["AMP_VDD_SEL"],
+                suggestion="Use a 3-pin 0R/solder-bridge selector with only one rail populated at a time.",
+            )
+        )
+
+    bat = ps.get("battery", {})
+    if bat:
+        wh = float(bat.get("energy_wh", 0.0))
+        usable = float(bat.get("usable_efficiency", 0.85))
+        target_h = float(bat.get("target_runtime_hours", 0.0))
+        est_avg_w = float(bat.get("estimated_avg_power_w", 0.0))
+        if wh > 0 and target_h > 0:
+            max_avg_w = (wh * usable) / target_h
+            if est_avg_w > max_avg_w:
+                findings.append(
+                    Finding(
+                        rule_id="PWR-006",
+                        category="power",
+                        severity="WARNING",
+                        message=(
+                            f"Estimated average power {est_avg_w:.2f}W exceeds {max_avg_w:.2f}W cap for "
+                            f"{target_h:.1f}h runtime ({wh}Wh * {int(usable*100)}%)."
+                        ),
+                        refs=["BATTERY_RUNTIME"],
+                        suggestion="Reduce display/RGB duty cycle or verify average load under real firmware.",
+                    )
+                )
+        if not bat.get("max_charge_discharge_verified", True):
+            findings.append(
+                Finding(
+                    rule_id="PWR-008",
+                    category="power",
+                    severity="WARNING",
+                    message="Battery max continuous charge/discharge rating is unverified; do not enable 2.4A fast charge or full-load draw yet.",
+                    refs=["BATTERY_CELL"],
+                    suggestion="Confirm cell datasheet C-rate and measure IP5306 charge/load thermals first.",
+                )
+            )
+    return findings
+
+
+def check_spi_and_mechanical(spec: dict[str, Any]) -> list[Finding]:
+    """Check shared SPI CS pull-ups and mechanical Z-stack / module clearance envelopes."""
+    findings: list[Finding] = []
+    for bus in spec.get("spi_buses", []):
+        bname = bus.get("name", "SPI")
+        devs = bus.get("devices", [])
+        cs_pins = []
+        for d in devs:
+            cs = d.get("cs_pin")
+            cs_pins.append(cs)
+            if len(devs) > 1 and not d.get("cs_pullup_ohms"):
+                findings.append(
+                    Finding(
+                        rule_id="BUS-001",
+                        category="bus",
+                        severity="WARNING",
+                        message=f"Shared SPI device {d.get('name')} on '{bname}' (CS={cs}) lacks external CS pull-up resistor.",
+                        refs=[bname, str(cs)],
+                        suggestion="Add 10k pull-up on each shared SPI CS line to avoid bus contention during boot.",
+                    )
+                )
+        if len(cs_pins) != len(set(cs_pins)):
+            findings.append(
+                Finding(
+                    rule_id="BUS-002",
+                    category="bus",
+                    severity="ERROR",
+                    message=f"Shared SPI bus '{bname}' has duplicate CS pin assignments: {cs_pins}.",
+                    refs=[bname],
+                    suggestion="Assign an independent CS GPIO for every SPI peripheral.",
+                )
+            )
+
+    mech = spec.get("mechanical", {})
+    if mech:
+        target_max_mm = mech.get("target_max_thickness_mm")
+        stack_layers = mech.get("z_stack_mm", [])
+        if target_max_mm is not None and stack_layers:
+            total_z = sum(float(item.get("thickness_mm", 0.0)) for item in stack_layers)
+            if total_z > float(target_max_mm):
+                findings.append(
+                    Finding(
+                        rule_id="MECH-001",
+                        category="mechanical",
+                        severity="ERROR",
+                        message=f"Full-overlap Z-stack thickness {total_z:.1f}mm exceeds enclosure target {float(target_max_mm):.1f}mm.",
+                        refs=["Z_STACK"],
+                        suggestion="Stagger thick modules out of the battery+MCU+display overlap zone or revise enclosure height.",
+                    )
+                )
+        for zone in mech.get("clearance_checks", []):
+            avail = float(zone.get("available_height_mm", 0.0))
+            req = float(zone.get("module_height_mm", 0.0))
+            if req > avail:
+                findings.append(
+                    Finding(
+                        rule_id="MECH-002",
+                        category="mechanical",
+                        severity="ERROR",
+                        message=(
+                            f"Mechanical interference in zone '{zone.get('zone')}': module '{zone.get('module')}' "
+                            f"height {req:.1f}mm exceeds available clearance {avail:.1f}mm."
+                        ),
+                        refs=[str(zone.get("zone")), str(zone.get("module"))],
+                        suggestion="Relocate module outside the low-clearance overlap zone or increase standoff height.",
+                    )
+                )
+    return findings
+
+
 def evaluate_design(spec: dict[str, Any]) -> dict[str, Any]:
     """Run all deterministic checks and return a structured verification report."""
     findings = (
         check_gpio(spec)
         + check_i2c(spec)
         + check_power_budget(spec)
+        + check_power_safety_and_runtime(spec)
+        + check_spi_and_mechanical(spec)
         + check_bom(spec)
     )
     errors = [f for f in findings if f.severity == "ERROR"]
