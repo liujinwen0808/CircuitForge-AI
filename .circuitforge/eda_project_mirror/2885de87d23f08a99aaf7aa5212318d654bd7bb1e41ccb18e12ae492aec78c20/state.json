@@ -1,0 +1,49 @@
+{
+  "project_uuid": "2885de87d23f08a99aaf7aa5212318d654bd7bb1e41ccb18e12ae492aec78c20",
+  "page_uuid": "95cc274d99ed72fd",
+  "stage": "t03_placed_and_wired",
+  "summary": {
+    "placed": {
+      "u1Id": "2306b90c20fd422e",
+      "r1Id": "f3be43fe339422bb",
+      "c1Id": "a38144d517f16503"
+    },
+    "pins": {
+      "r1": [
+        {
+          "num": "2",
+          "name": "2",
+          "x": 220,
+          "y": 300
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "x": 180,
+          "y": 300
+        }
+      ],
+      "c1": [
+        {
+          "num": "1",
+          "name": "1",
+          "x": 180,
+          "y": 200
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "x": 220,
+          "y": 200
+        }
+      ],
+      "u1Count": 8
+    },
+    "wire1Id": "3af1b58b6a4980cf",
+    "wire2Id": "6afd545985d4837d",
+    "gndCreated": true,
+    "vccCreated": true,
+    "componentCount": 6,
+    "wireCount": 4
+  }
+}

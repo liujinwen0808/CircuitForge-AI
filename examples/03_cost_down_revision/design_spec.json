@@ -1,0 +1,65 @@
+{
+  "name": "03_cost_down_revision",
+  "revision": "r2_cost_down",
+  "description": "降本改版案例：保留锁定 I2C 地址与 3.3V 电流裕量，将高价传感/稳压方案替换为低成本基础库器件（对比 r1 超预算版）",
+  "baseline_comparison": {
+    "r1_bom_cost_cny": 48.90,
+    "target_budget_cny": 28.00,
+    "preserved_locked_constraints": [
+      "3V3_MAIN 峰值裕量 >= 20% (SY8089 1.5A Buck 保留，不退化为过热 LDO)",
+      "I2C0 引脚 GPIO8/GPIO9 与 4.7k 上拉不变",
+      "无 0201 封装（保持 >=0402 低成本 SMT）"
+    ]
+  },
+  "mcu": {
+    "part": "ESP32-C3-MINI-1",
+    "input_only_pins": [],
+    "strapping_pins": ["GPIO2", "GPIO8", "GPIO9"],
+    "reserved_pins": ["GPIO12", "GPIO13", "GPIO14", "GPIO15", "GPIO16", "GPIO17"]
+  },
+  "gpio_allocations": [
+    {"pin": "GPIO4", "signal": "I2C0_SDA", "direction": "io", "shared_bus": "I2C0"},
+    {"pin": "GPIO5", "signal": "I2C0_SCL", "direction": "io", "shared_bus": "I2C0"},
+    {"pin": "GPIO6", "signal": "STATUS_LED", "direction": "output"},
+    {"pin": "GPIO7", "signal": "USER_BTN", "direction": "input"}
+  ],
+  "i2c_buses": [
+    {
+      "name": "I2C0",
+      "pullup_ohms": 4700,
+      "devices": [
+        {"refdes": "U2", "part": "AHT20", "address_7bit": "0x38"},
+        {"refdes": "U3", "part": "BMP280", "address_7bit": "0x76"}
+      ]
+    }
+  ],
+  "power_rails": [
+    {
+      "name": "3V3_MAIN",
+      "vin_v": 5.0,
+      "voltage_v": 3.3,
+      "regulator_type": "buck",
+      "max_current_ma": 1500.0,
+      "derating_ratio": 0.8,
+      "loads": [
+        {"name": "ESP32_C3_WIFI_TX", "typical_ma": 95.0, "peak_ma": 380.0},
+        {"name": "AHT20", "typical_ma": 0.9, "peak_ma": 1.5},
+        {"name": "BMP280", "typical_ma": 0.7, "peak_ma": 1.1}
+      ]
+    }
+  ],
+  "bom_constraints": {
+    "max_total_cost_cny": 28.0,
+    "forbidden_parts": ["AMS1117-3.3-CLONE-UNVERIFIED"],
+    "min_passive_package": "0402",
+    "max_extended_library_parts": 3
+  },
+  "bom": [
+    {"refdes": "U1", "part": "ESP32-C3-MINI-1-N4", "qty": 1, "unit_cost_cny": 10.5, "package": "MODULE", "jlc_library_tier": "extended"},
+    {"refdes": "U4", "part": "SY8089AAAC", "qty": 1, "unit_cost_cny": 0.85, "package": "SOT-23-5", "jlc_library_tier": "basic"},
+    {"refdes": "U2", "part": "AHT20", "qty": 1, "unit_cost_cny": 3.2, "package": "SMD-6", "jlc_library_tier": "extended"},
+    {"refdes": "U3", "part": "BMP280", "qty": 1, "unit_cost_cny": 4.6, "package": "LGA-8", "jlc_library_tier": "extended"},
+    {"refdes": "R1-R6", "part": "RES-0402", "qty": 6, "unit_cost_cny": 0.02, "package": "0402", "jlc_library_tier": "basic"},
+    {"refdes": "C1-C8", "part": "CAP-0402", "qty": 8, "unit_cost_cny": 0.05, "package": "0402", "jlc_library_tier": "basic"}
+  ]
+}

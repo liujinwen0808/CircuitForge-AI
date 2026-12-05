@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "project_name": "CircuitForge AI",
+  "project_type": "independent_competition_entry",
+  "updated_at": "2026-12-05T11:55:00+08:00",
+  "hardware_isolation": {
+    "pocket_synesthesia_status": "SEPARATE_EXISTING_PROJECT",
+    "rule": "不得覆盖、复用原仓库或冒充赛事新立项作品；仅在核心闭环通过后作为外部硬件验证样本。",
+    "confirmed": true
+  },
+  "cost_policy": {
+    "additional_software_budget_cny": 0,
+    "paid_api_enabled": false,
+    "require_user_approval_for": [
+      "付费API或云服务",
+      "硬件打样/采购",
+      "系统管理员权限或安全设置变更",
+      "公开GitHub仓库创建与推送",
+      "登录/扫码/正式赛事报名提交"
+    ],
+    "source": "任务书成本原则与授权范围",
+    "confirmed": true
+  },
+  "deterministic_hardware_rules": {
+    "gpio": {
+      "forbid_pin_collision": true,
+      "forbid_output_on_input_only": true,
+      "forbid_reserved_flash_pins": true,
+      "warn_unverified_strapping_pins": true,
+      "status": "IMPLEMENTED_AND_TESTED"
+    },
+    "i2c": {
+      "forbid_7bit_address_collision": true,
+      "require_external_pullups": true,
+      "recommended_pullup_ohm_range": [1000, 20000],
+      "status": "IMPLEMENTED_AND_TESTED"
+    },
+    "power_budget": {
+      "default_current_derating_ratio": 0.8,
+      "check_ldo_thermal_dissipation": true,
+      "status": "IMPLEMENTED_AND_TESTED"
+    },
+    "bom": {
+      "enforce_budget_cap": true,
+      "enforce_forbidden_parts": true,
+      "enforce_min_passive_package": true,
+      "warn_excess_extended_library_parts": true,
+      "status": "IMPLEMENTED_AND_TESTED"
+    }
+  },
+  "eda_interface_constraints": {
+    "product": "嘉立创EDA专业版 (JLCEDA Pro Desktop)",
+    "min_cli_version": "4.1.70",
+    "detected_version": "4.1.126.e878aa07",
+    "official_docs_local": "E:/lceda-pro/docs/cli-for-ai.md",
+    "forbid_concurrent_eprj3_file_edit": true,
+    "prefer_official_api_over_guessed_schema": true,
+    "mcp_http_bind_loopback_only": "127.0.0.1",
+    "source": "E:/lceda-pro/docs/easyeda-cli.md & 任务书第03节",
+    "confirmed": true
+  }
+}

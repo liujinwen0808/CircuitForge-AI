@@ -1,0 +1,24 @@
+[
+  {
+    "task_id": "TASK-1710C85472",
+    "owner": "antigravity",
+    "project_id": "2885de87d23f08a99aaf7aa5212318d654bd7bb1e41ccb18e12ae492aec78c20",
+    "action": "t03_place_components_wire_save",
+    "payload": {},
+    "status": "COMMITTED",
+    "created_at": "2026-12-05T04:00:12.322806+00:00",
+    "updated_at": "2026-12-05T04:00:23.483092+00:00",
+    "detail": "post_sha256=4b37e289cfb924855ae92d9bb2ed402514038c4abf105238adfc6c1dee51034e"
+  },
+  {
+    "task_id": "TASK-3AEA76A6A4",
+    "owner": "antigravity",
+    "project_id": "2885de87d23f08a99aaf7aa5212318d654bd7bb1e41ccb18e12ae492aec78c20",
+    "action": "t05_simulated_failure_rollback",
+    "payload": {},
+    "status": "ROLLED_BACK",
+    "created_at": "2026-12-05T04:00:23.485672+00:00",
+    "updated_at": "2026-12-05T04:00:23.492528+00:00",
+    "detail": "Simulated EDA mid-write failure for T05 rollback test"
+  }
+]

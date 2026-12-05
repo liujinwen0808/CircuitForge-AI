@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "lceda": {
+        "type": "local",
+        "command": [
+          "E:\\lceda-pro\\lceda-pro.exe",
+          "--mcp",
+          "stdio"
+        ],
+        "disabled": false
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & local environment
+.env
+.env.local
+*.key
+*.pem
+auth.json
+
+# Runtime lock / scratch artifacts (keep tracked evidence reports)
+.circuitforge/locks/
+.circuitforge/snapshots/
+.circuitforge/tmp/
+
+# Backups of machine-global user configs (may contain user paths/settings)
+evidence/backups/*_config.toml
+evidence/backups/*_mcp_config.json
+evidence/backups/*_opencode.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

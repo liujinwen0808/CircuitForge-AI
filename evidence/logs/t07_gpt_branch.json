@@ -1,0 +1,42 @@
+{
+  "codex_local": {
+    "provider": "openai_codex_local",
+    "model": "codex-cli 0.173.0-alpha.4.1",
+    "mode": "local_cli",
+    "status": "OK",
+    "content": "Local Codex CLI verified (codex-cli 0.173.0-alpha.4.1); lceda MCP configured=True.",
+    "timestamp": "2026-12-05T04:01:19.935051+00:00",
+    "metadata": {
+      "task_id": "REV-001",
+      "codex_status": {
+        "available": true,
+        "executable": "C:\\Users\\ASUS\\AppData\\Local\\OpenAI\\Codex\\bin\\4e09a9cebd63f38b\\codex.exe",
+        "version": "codex-cli 0.173.0-alpha.4.1",
+        "lceda_mcp_configured": true,
+        "lceda_mcp_detail": "lceda\n  enabled: true\n  transport: stdio\n  command: E:\\lceda-pro\\lceda-pro.exe\n  args: --mcp stdio\n  cwd: -\n  env: -\n  remove: codex mcp remove lceda"
+      }
+    }
+  },
+  "file_handoff": {
+    "provider": "gpt_file_handoff",
+    "model": "manual-chatgpt-handoff",
+    "mode": "file_handoff",
+    "status": "HANDOFF_READY",
+    "content": "Handoff packet generated at E:\\GMN\\CircuitForge-AI\\evidence\\handoffs\\handoff_REV-001.md",
+    "timestamp": "2026-12-05T04:01:20.064917+00:00",
+    "metadata": {
+      "packet_path": "E:\\GMN\\CircuitForge-AI\\evidence\\handoffs\\handoff_REV-001.md"
+    }
+  },
+  "paid_api_guard": {
+    "provider": "reserved_openai_compatible",
+    "model": "unconfigured",
+    "mode": "api_disabled",
+    "status": "DISABLED",
+    "content": "Paid remote API calls are disabled by default (0-cost policy). Require explicit user approval.",
+    "timestamp": "2026-12-05T04:01:20.065518+00:00",
+    "metadata": {
+      "task_id": "REV-001"
+    }
+  }
+}

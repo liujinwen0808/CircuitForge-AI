@@ -1,0 +1,65 @@
+{
+  "project_name": "CircuitForge AI",
+  "repo_root": "E:/GMN/CircuitForge-AI",
+  "updated_at": "2026-12-05T12:06:00+08:00",
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "git": "2.55.0.windows.3",
+    "python": "3.13.14",
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "lceda_pro": {
+      "version": "4.1.126.e878aa07",
+      "executable": "E:/lceda-pro/lceda-pro.exe",
+      "mode": "HALF_OFFLINE",
+      "bridge_endpoint": "JLCEDAProac042e01",
+      "mcp_protocol": "2025-06-18",
+      "mcp_tools": ["lceda-pro.help", "lceda-pro.discover", "lceda-pro.call"]
+    },
+    "clients": {
+      "antigravity": {
+        "version": "2.34.0",
+        "mcp_config": "C:/Users/ASUS/.gemini/config/mcp_config.json",
+        "lceda_mcp_verified": true
+      },
+      "opencode": {
+        "version": "2.2.5",
+        "cli": "C:/Users/ASUS/AppData/Roaming/ai.opencode.desktop/cli/2.2.5-x64/opencode-cli.exe",
+        "project_config": "E:/GMN/CircuitForge-AI/opencode.json",
+        "lceda_mcp_verified": true,
+        "verified_model": "opencode/mimo-v2.6-flash-free"
+      },
+      "codex_gpt": {
+        "version": "codex-cli 0.173.0-alpha.4.1",
+        "cli": "C:/Users/ASUS/AppData/Local/OpenAI/Codex/bin/4e09a9cebd63f38b/codex.exe",
+        "config": "C:/Users/ASUS/.codex/config.toml",
+        "lceda_mcp_configured": true,
+        "file_handoff_ready": true,
+        "paid_api_enabled": false
+      }
+    }
+  },
+  "eda_test_project": {
+    "friendly_name": "CircuitForge Test circuitforge-test-20261205-120001",
+    "project_uuid": "2885de87d23f08a99aaf7aa5212318d654bd7bb1e41ccb18e12ae492aec78c20",
+    "test_session_id": "11f6ad0a-b1c4-4bc8-a45f-cbdab3b8404c",
+    "test_session_closed": true,
+    "user_session_preserved": "43269918-3845-49b0-b67b-71f9a3b54654",
+    "exports": {
+      "schematic_png": "evidence/eda_exports/schematic_preview.png",
+      "bom_csv": "evidence/eda_exports/bom.csv",
+      "netlist": "evidence/eda_exports/netlist.net",
+      "sch_drc": "evidence/eda_exports/sch_drc_result.json"
+    }
+  },
+  "acceptance": {
+    "T01": "PASS",
+    "T02": "PASS",
+    "T03": "PASS",
+    "T04": "PASS",
+    "T05": "PASS",
+    "T06": "PASS",
+    "T07": "PASS",
+    "T08": "PASS_LOCAL_PENDING_USER_PUBLISH"
+  }
+}

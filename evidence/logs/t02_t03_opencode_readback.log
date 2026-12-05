@@ -1,0 +1,13 @@
+{
+  "session_id": "11f6ad0a-b1c4-4bc8-a45f-cbdab3b8404c",
+  "mcp_list": "✓ lceda       connected\n✓ playwright  connected",
+  "success": true,
+  "attempts": [
+    {
+      "model": "opencode/mimo-v2.6-flash-free",
+      "rc": 0,
+      "stdout": "```json\n{\n  \"tool\": \"lceda-pro.call\",\n  \"path\": \"invoke\",\n  \"ok\": true,\n  \"result\": {\n    \"projectUuid\": \"2885de87d23f08a99aaf7aa5212318d654bd7bb1e41ccb18e12ae492aec78c20\",\n    \"friendlyName\": \"CircuitForge Test circuitforge-test-20261205-120001\",\n    \"componentCount\": 6,\n    \"wireCount\": 4\n  }\n}\n```\n\nRead-only call completed successfully: session `11f6ad0a-b1c4-4bc8-a45f-cbdab3b8404c` reports project \"CircuitForge Test circuitforge-test-20261205-120001\" with 6 components and 4 wires. No edits or session closures performed.\n",
+      "stderr": "\u001b[0m\n> build · mimo-v2.6-flash-free\n\u001b[0m⚙ \u001b[0mexecute {\"code\":\"const r = await tools.lceda[\\\"lceda-pro_call\\\"]({path: \\\"invoke\\\", input: {\\\"session\\\": \\\"11f6ad0a-b1c4-4bc8-a45f-cbdab3b8404c\\\", \\\"code\\\": \\\"const p = await eda.dmt_Project.getCurrentProjectInfo(); const c = await eda.sch_PrimitiveComponent.getAll(); const w = await eda.sch_PrimitiveWire.getAll(); return { projectUuid: p?.uuid, friendlyName: p?.friendlyName, componentCount: c?.length || 0, wireCount: w?.length || 0 };\\\"}});\\nreturn r;\"} \n> build · mimo-v2.6-flash-free\n"
+    }
+  ]
+}

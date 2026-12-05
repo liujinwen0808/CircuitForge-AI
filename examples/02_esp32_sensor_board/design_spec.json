@@ -1,0 +1,68 @@
+{
+  "name": "02_esp32_sensor_board",
+  "revision": "r1_clean",
+  "description": "ESP32-S3 多传感器采集板（通过确定性 GPIO / I2C / 电源预算 / BOM 全项检查）",
+  "locked_constraints": [
+    "ESP32-S3-WROOM-1 主控 + 3.3V 降压稳压供电（峰值 >= 700mA 含 Wi-Fi TX 脉冲）",
+    "I2C0 挂载 BME280 (0x76) + SHT40 (0x44) + SSD1306 OLED (0x3C)，无地址冲突且带 4.7k 上拉",
+    "禁止占用内部 Flash 保留引脚 GPIO26-32，strapping 引脚避让"
+  ],
+  "mcu": {
+    "part": "ESP32-S3-WROOM-1",
+    "input_only_pins": [],
+    "strapping_pins": ["GPIO0", "GPIO3", "GPIO45", "GPIO46"],
+    "reserved_pins": ["GPIO26", "GPIO27", "GPIO28", "GPIO29", "GPIO30", "GPIO31", "GPIO32"]
+  },
+  "gpio_allocations": [
+    {"pin": "GPIO8", "signal": "I2C0_SDA", "direction": "io", "shared_bus": "I2C0"},
+    {"pin": "GPIO9", "signal": "I2C0_SCL", "direction": "io", "shared_bus": "I2C0"},
+    {"pin": "GPIO4", "signal": "ADC_VBAT_DIV", "direction": "input"},
+    {"pin": "GPIO5", "signal": "STATUS_LED", "direction": "output"},
+    {"pin": "GPIO10", "signal": "SPI_CS_SD", "direction": "output"},
+    {"pin": "GPIO11", "signal": "SPI_MOSI", "direction": "output"},
+    {"pin": "GPIO12", "signal": "SPI_SCK", "direction": "output"},
+    {"pin": "GPIO13", "signal": "SPI_MISO", "direction": "input"}
+  ],
+  "i2c_buses": [
+    {
+      "name": "I2C0",
+      "pullup_ohms": 4700,
+      "devices": [
+        {"refdes": "U2", "part": "BME280", "address_7bit": "0x76"},
+        {"refdes": "U3", "part": "SHT40-AD1B", "address_7bit": "0x44"},
+        {"refdes": "J3", "part": "SSD1306_OLED", "address_7bit": "0x3C"}
+      ]
+    }
+  ],
+  "power_rails": [
+    {
+      "name": "3V3_MAIN",
+      "vin_v": 5.0,
+      "voltage_v": 3.3,
+      "regulator_type": "buck",
+      "max_current_ma": 1500.0,
+      "derating_ratio": 0.8,
+      "loads": [
+        {"name": "ESP32_S3_WIFI_TX", "typical_ma": 120.0, "peak_ma": 550.0},
+        {"name": "BME280", "typical_ma": 0.7, "peak_ma": 1.2},
+        {"name": "SHT40", "typical_ma": 0.5, "peak_ma": 1.0},
+        {"name": "SSD1306_OLED", "typical_ma": 15.0, "peak_ma": 25.0},
+        {"name": "MICROSD_WRITE", "typical_ma": 40.0, "peak_ma": 120.0}
+      ]
+    }
+  ],
+  "bom_constraints": {
+    "max_total_cost_cny": 55.0,
+    "forbidden_parts": ["AMS1117-3.3-CLONE-UNVERIFIED"],
+    "min_passive_package": "0402",
+    "max_extended_library_parts": 4
+  },
+  "bom": [
+    {"refdes": "U1", "part": "ESP32-S3-WROOM-1-N8R2", "qty": 1, "unit_cost_cny": 18.5, "package": "MODULE", "jlc_library_tier": "extended"},
+    {"refdes": "U4", "part": "SY8089AAAC", "qty": 1, "unit_cost_cny": 0.85, "package": "SOT-23-5", "jlc_library_tier": "basic"},
+    {"refdes": "U2", "part": "BME280", "qty": 1, "unit_cost_cny": 11.2, "package": "LGA-8", "jlc_library_tier": "extended"},
+    {"refdes": "U3", "part": "SHT40-AD1B", "qty": 1, "unit_cost_cny": 7.8, "package": "DFN-4", "jlc_library_tier": "extended"},
+    {"refdes": "R1-R8", "part": "RES-0402", "qty": 8, "unit_cost_cny": 0.02, "package": "0402", "jlc_library_tier": "basic"},
+    {"refdes": "C1-C10", "part": "CAP-0402-100nF-10uF", "qty": 10, "unit_cost_cny": 0.05, "package": "0402", "jlc_library_tier": "basic"}
+  ]
+}

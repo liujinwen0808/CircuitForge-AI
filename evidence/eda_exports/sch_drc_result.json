@@ -1,0 +1,55 @@
+[
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "0b84e09866d13db5",
+        "sheet": "95cc274d99ed72fd",
+        "name": "$1N4"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+      {
+        "primitiveId": "84ac47c41ecf3b13",
+        "sheet": "95cc274d99ed72fd",
+        "name": "$1N5"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+      {
+        "primitiveId": "2306b90c20fd422e-e13",
+        "sheet": "95cc274d99ed72fd",
+        "name": "U?.3"
+      },
+      {
+        "primitiveId": "2306b90c20fd422e-e17",
+        "sheet": "95cc274d99ed72fd",
+        "name": "U?.4"
+      },
+      {
+        "primitiveId": "2306b90c20fd422e-e21",
+        "sheet": "95cc274d99ed72fd",
+        "name": "U?.5"
+      },
+      {
+        "primitiveId": "2306b90c20fd422e-e25",
+        "sheet": "95cc274d99ed72fd",
+        "name": "U?.6"
+      },
+      {
+        "primitiveId": "2306b90c20fd422e-e29",
+        "sheet": "95cc274d99ed72fd",
+        "name": "U?.7"
+      }
+    ]
+  }
+]

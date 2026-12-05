@@ -1,0 +1,38 @@
+[
+  {
+    "tag": "antigravity_mcp",
+    "timestamp": "20261205_114929",
+    "original_path": "C:\\Users\\ASUS\\.gemini\\config\\mcp_config.json",
+    "existed": true,
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backup_path": "E:\\GMN\\CircuitForge-AI\\evidence\\backups\\antigravity_mcp_20261205_114929_mcp_config.json"
+  },
+  {
+    "tag": "codex_config",
+    "timestamp": "20261205_114929",
+    "original_path": "C:\\Users\\ASUS\\.codex\\config.toml",
+    "existed": true,
+    "size_bytes": 3073,
+    "sha256": "f80459e01c1be444e2b8e3092f53cc79107d24da742769022e4e6f5db97dde82",
+    "backup_path": "E:\\GMN\\CircuitForge-AI\\evidence\\backups\\codex_config_20261205_114929_config.toml"
+  },
+  {
+    "tag": "antigravity_mcp",
+    "timestamp": "20261205_120115",
+    "original_path": "C:\\Users\\ASUS\\.gemini\\config\\mcp_config.json",
+    "existed": true,
+    "size_bytes": 162,
+    "sha256": "48576b3a5bb1aaa18f80a02943309282a35563e1bf832bf2c27f15e5e41754d7",
+    "backup_path": "E:\\GMN\\CircuitForge-AI\\evidence\\backups\\antigravity_mcp_20261205_120115_mcp_config.json"
+  },
+  {
+    "tag": "codex_config",
+    "timestamp": "20261205_120115",
+    "original_path": "C:\\Users\\ASUS\\.codex\\config.toml",
+    "existed": true,
+    "size_bytes": 3151,
+    "sha256": "af542d24fe5a8364c1447cbbe7681ca7a6bdba4d1c4101204e9ef3a7fd942bb7",
+    "backup_path": "E:\\GMN\\CircuitForge-AI\\evidence\\backups\\codex_config_20261205_120115_config.toml"
+  }
+]

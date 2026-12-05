@@ -1,0 +1,59 @@
+{
+  "name": "01_basic_555_breather",
+  "revision": "r1",
+  "description": "基础电路案例：锂电池供电 Type-C 充电 555 呼吸灯板（呼应官方报名前必做练习）",
+  "locked_constraints": [
+    "USB-C 5V 输入与 5.1k CC 下拉电阻",
+    "单节 3.7V 锂电池充电管理（TP4056 限流 <= 500mA）",
+    "NE555 低频振荡 + RC 充放电三极管缓冲呼吸灯输出"
+  ],
+  "mcu": {
+    "part": "NE555DR (Analog Timer)",
+    "input_only_pins": [],
+    "strapping_pins": [],
+    "reserved_pins": []
+  },
+  "gpio_allocations": [],
+  "i2c_buses": [],
+  "power_rails": [
+    {
+      "name": "VBUS_5V",
+      "vin_v": 5.0,
+      "voltage_v": 5.0,
+      "regulator_type": "usb_vbus",
+      "max_current_ma": 500.0,
+      "derating_ratio": 0.85,
+      "loads": [
+        {"name": "TP4056_CHG_STAGE", "typical_ma": 350.0, "peak_ma": 400.0}
+      ]
+    },
+    {
+      "name": "VBAT_3V7",
+      "vin_v": 4.2,
+      "voltage_v": 3.7,
+      "regulator_type": "battery",
+      "max_current_ma": 300.0,
+      "derating_ratio": 0.8,
+      "loads": [
+        {"name": "NE555_CORE", "typical_ma": 6.0, "peak_ma": 10.0},
+        {"name": "BREATHING_LED_STAGE", "typical_ma": 12.0, "peak_ma": 20.0}
+      ]
+    }
+  ],
+  "bom_constraints": {
+    "max_total_cost_cny": 12.0,
+    "forbidden_parts": [],
+    "min_passive_package": "0603",
+    "max_extended_library_parts": 3
+  },
+  "bom": [
+    {"refdes": "J1", "part": "TYPE-C-16P", "qty": 1, "unit_cost_cny": 0.65, "package": "SMD", "jlc_library_tier": "basic"},
+    {"refdes": "U1", "part": "TP4056-ESOP8", "qty": 1, "unit_cost_cny": 0.55, "package": "ESOP-8", "jlc_library_tier": "basic"},
+    {"refdes": "U2", "part": "NE555DR", "qty": 1, "unit_cost_cny": 0.45, "package": "SOP-8", "jlc_library_tier": "basic"},
+    {"refdes": "Q1", "part": "S8050", "qty": 1, "unit_cost_cny": 0.12, "package": "SOT-23", "jlc_library_tier": "basic"},
+    {"refdes": "D1", "part": "LED-0805-BLUE", "qty": 1, "unit_cost_cny": 0.10, "package": "0805", "jlc_library_tier": "basic"},
+    {"refdes": "R1-R5", "part": "RES-0603-ASSORTED", "qty": 5, "unit_cost_cny": 0.02, "package": "0603", "jlc_library_tier": "basic"},
+    {"refdes": "C1-C3", "part": "CAP-0603-10uF-100nF", "qty": 3, "unit_cost_cny": 0.08, "package": "0603", "jlc_library_tier": "basic"},
+    {"refdes": "J2", "part": "JST-PH-2P-BAT", "qty": 1, "unit_cost_cny": 0.35, "package": "TH", "jlc_library_tier": "extended"}
+  ]
+}
