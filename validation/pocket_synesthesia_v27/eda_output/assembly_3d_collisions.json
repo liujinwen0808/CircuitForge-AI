@@ -1,0 +1,165 @@
+{
+  "module_count": 15,
+  "collision_count": 9,
+  "collisions": [
+    {
+      "pair": [
+        "ESP32_S3",
+        "GY_6500"
+      ],
+      "names": [
+        "ESP32-S3 YD-ESP32-23 开发板 (已购)",
+        "GY-6500 IMU 模块 (已购)"
+      ],
+      "overlap_mm": {
+        "x": 28.0,
+        "y": 17.0,
+        "z": 1.0
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: ESP32-S3 YD-ESP32-23 开发板 (已购) (ESP32_S3) 与 GY-6500 IMU 模块 (已购) (GY_6500) 重叠 X=28.0mm, Y=17.0mm, Z=1.0mm"
+    },
+    {
+      "pair": [
+        "ESP32_S3",
+        "IP5306"
+      ],
+      "names": [
+        "ESP32-S3 YD-ESP32-23 开发板 (已购)",
+        "IP5306 充放电模块 (已购，尺寸待实测)"
+      ],
+      "overlap_mm": {
+        "x": 4.5,
+        "y": 6.2,
+        "z": 1.0
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: ESP32-S3 YD-ESP32-23 开发板 (已购) (ESP32_S3) 与 IP5306 充放电模块 (已购，尺寸待实测) (IP5306) 重叠 X=4.5mm, Y=6.2mm, Z=1.0mm"
+    },
+    {
+      "pair": [
+        "ESP32_S3",
+        "SPK_1410"
+      ],
+      "names": [
+        "ESP32-S3 YD-ESP32-23 开发板 (已购)",
+        "1410 8Ω 1W 扬声器 (待下单)"
+      ],
+      "overlap_mm": {
+        "x": 14.5,
+        "y": 10.5,
+        "z": 1.7
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: ESP32-S3 YD-ESP32-23 开发板 (已购) (ESP32_S3) 与 1410 8Ω 1W 扬声器 (待下单) (SPK_1410) 重叠 X=14.5mm, Y=10.5mm, Z=1.7mm"
+    },
+    {
+      "pair": [
+        "GY_6500",
+        "MCP23017"
+      ],
+      "names": [
+        "GY-6500 IMU 模块 (已购)",
+        "MCP23017 HW-839 IO扩展 (已购)"
+      ],
+      "overlap_mm": {
+        "x": 19.0,
+        "y": 2.5,
+        "z": 2.0
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: GY-6500 IMU 模块 (已购) (GY_6500) 与 MCP23017 HW-839 IO扩展 (已购) (MCP23017) 重叠 X=19.0mm, Y=2.5mm, Z=2.0mm"
+    },
+    {
+      "pair": [
+        "IP5306",
+        "DL1B_TOF"
+      ],
+      "names": [
+        "IP5306 充放电模块 (已购，尺寸待实测)",
+        "DL1B 激光测距 (已购，尺寸待实测)"
+      ],
+      "overlap_mm": {
+        "x": 23.5,
+        "y": 6.5,
+        "z": 3.0
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: IP5306 充放电模块 (已购，尺寸待实测) (IP5306) 与 DL1B 激光测距 (已购，尺寸待实测) (DL1B_TOF) 重叠 X=23.5mm, Y=6.5mm, Z=3.0mm"
+    },
+    {
+      "pair": [
+        "DRV2605L",
+        "MCP23017"
+      ],
+      "names": [
+        "DRV2605L 触觉驱动模块 (已购)",
+        "MCP23017 HW-839 IO扩展 (已购)"
+      ],
+      "overlap_mm": {
+        "x": 4.0,
+        "y": 17.0,
+        "z": 2.0
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: DRV2605L 触觉驱动模块 (已购) (DRV2605L) 与 MCP23017 HW-839 IO扩展 (已购) (MCP23017) 重叠 X=4.0mm, Y=17.0mm, Z=2.0mm"
+    },
+    {
+      "pair": [
+        "LRA_MOTOR",
+        "MICRO_TF"
+      ],
+      "names": [
+        "LRA 线性马达 (已购)",
+        "微型 TF 卡模块 (待下单)"
+      ],
+      "overlap_mm": {
+        "x": 15.0,
+        "y": 0.25,
+        "z": 3.0
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: LRA 线性马达 (已购) (LRA_MOTOR) 与 微型 TF 卡模块 (待下单) (MICRO_TF) 重叠 X=15.0mm, Y=0.2mm, Z=3.0mm"
+    },
+    {
+      "pair": [
+        "ST7789_LCD",
+        "KEY7_MOD"
+      ],
+      "names": [
+        "2.0寸 ST7789 IPS 彩屏 (待下单，尺寸待测)",
+        "七键交互模块 (待下单，厚待测)"
+      ],
+      "overlap_mm": {
+        "x": 41.0,
+        "y": 1.5,
+        "z": 2.5
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: 2.0寸 ST7789 IPS 彩屏 (待下单，尺寸待测) (ST7789_LCD) 与 七键交互模块 (待下单，厚待测) (KEY7_MOD) 重叠 X=41.0mm, Y=1.5mm, Z=2.5mm"
+    },
+    {
+      "pair": [
+        "RGB_STRIP",
+        "KEY7_MOD"
+      ],
+      "names": [
+        "20灯 WS2812 RGB 灯条 (已购)",
+        "七键交互模块 (待下单，厚待测)"
+      ],
+      "overlap_mm": {
+        "x": 41.0,
+        "y": 5.0,
+        "z": 3.3
+      },
+      "severity": "ERROR",
+      "message": "3D 实体干涉: 20灯 WS2812 RGB 灯条 (已购) (RGB_STRIP) 与 七键交互模块 (待下单，厚待测) (KEY7_MOD) 重叠 X=41.0mm, Y=5.0mm, Z=3.3mm"
+    }
+  ],
+  "enclosure_fit_issues": [],
+  "outputs": {
+    "obj": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\modules_3d_assembly.obj",
+    "mtl": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\modules_3d_assembly.mtl",
+    "html_viewer": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v27\\eda_output\\assembly_3d_viewer.html"
+  }
+}

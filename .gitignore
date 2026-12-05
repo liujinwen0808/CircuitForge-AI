@@ -24,6 +24,10 @@ evidence/backups/*_config.toml
 evidence/backups/*_mcp_config.json
 evidence/backups/*_opencode.json
 
+# Large local CAD blobs (keep lightweight OBJ/HTML/PNG tracked)
+*.step
+*.stp
+
 # OS / IDE
 .DS_Store
 Thumbs.db

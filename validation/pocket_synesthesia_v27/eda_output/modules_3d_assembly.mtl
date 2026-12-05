@@ -1,0 +1,69 @@
+# CircuitForge AI 3D Module Assembly Materials
+newmtl mat_CARRIER_PCB
+Kd 0.114 0.306 0.847
+d 1.00
+
+newmtl mat_BAT_124065
+Kd 0.961 0.620 0.043
+d 1.00
+
+newmtl mat_ESP32_S3
+Kd 0.063 0.725 0.506
+d 1.00
+
+newmtl mat_GY_6500
+Kd 0.937 0.267 0.267
+d 1.00
+
+newmtl mat_IP5306
+Kd 0.976 0.451 0.086
+d 1.00
+
+newmtl mat_DRV2605L
+Kd 0.545 0.361 0.965
+d 1.00
+
+newmtl mat_LRA_MOTOR
+Kd 0.659 0.333 0.969
+d 1.00
+
+newmtl mat_MCP23017
+Kd 0.024 0.714 0.831
+d 1.00
+
+newmtl mat_INMP441
+Kd 0.078 0.722 0.651
+d 1.00
+
+newmtl mat_DL1B_TOF
+Kd 0.231 0.510 0.965
+d 1.00
+
+newmtl mat_MICRO_TF
+Kd 0.392 0.455 0.545
+d 1.00
+
+newmtl mat_MAX98357A
+Kd 0.925 0.282 0.600
+d 1.00
+
+newmtl mat_SPK_1410
+Kd 0.859 0.153 0.467
+d 1.00
+
+newmtl mat_ST7789_LCD
+Kd 0.220 0.741 0.973
+d 1.00
+
+newmtl mat_RGB_STRIP
+Kd 0.918 0.702 0.031
+d 1.00
+
+newmtl mat_KEY7_MOD
+Kd 0.133 0.773 0.369
+d 1.00
+
+newmtl mat_SHELL_REF
+Kd 0.580 0.639 0.722
+d 0.18
+
