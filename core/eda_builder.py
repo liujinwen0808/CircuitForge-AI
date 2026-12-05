@@ -373,7 +373,7 @@ def build_from_blueprint(
     design_spec_path: Path | None = None,
     state_dir: Path | None = None,
     strict_rules: bool = False,
-    keep_session: bool = False,
+    keep_session: bool = True,
 ) -> dict[str, Any]:
     """Run deterministic gate -> mutex lock -> Schematic synthesis -> PCB transfer & exports."""
     bp = json.loads(blueprint_path.read_text(encoding="utf-8"))
@@ -490,7 +490,11 @@ def build_from_blueprint(
         if not keep_session:
             report["close_session"] = cli.close_session(sid, destroy=True)
         else:
-            report["close_session"] = {"kept_alive": True, "sessionId": sid}
+            try:
+                cli.run_json(["activate"], check_ok=False)
+            except Exception:
+                pass
+            report["close_session"] = {"kept_alive_for_user_inspection": True, "sessionId": sid}
 
     (output_dir / "build_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

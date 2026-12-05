@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--output-dir", required=True, help="Directory for exported artifacts & reports")
     parser.add_argument("--design-spec", default=None, help="Optional path to design_spec.json for rules gate")
     parser.add_argument("--strict-rules", action="store_true", help="Abort EDA build if rules engine reports ERROR")
-    parser.add_argument("--keep-session", action="store_true", help="Keep the CLI EDA window open after build")
+    parser.add_argument("--close-session", action="store_true", help="Close the CLI EDA window after build (default: keep visible and focused for user inspection)")
     args = parser.parse_args()
 
     report = build_from_blueprint(
@@ -28,7 +28,7 @@ def main() -> int:
         output_dir=Path(args.output_dir).resolve(),
         design_spec_path=Path(args.design_spec).resolve() if args.design_spec else None,
         strict_rules=args.strict_rules,
-        keep_session=args.keep_session,
+        keep_session=not args.close_session,
     )
     summary = {
         "slug": report.get("slug"),

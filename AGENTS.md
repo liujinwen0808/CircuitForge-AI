@@ -27,7 +27,7 @@
 - 始终从当前已安装版本的 `--help` 与 `doc api` 发现命令与 API 签名，不凭记忆假设参数。
 - 每次调用后必须校验顶层 `ok` 字段；`invoke` 的 `ok: true` 仅代表 JS 已执行，业务成功需在脚本内断言。
 - 在 Windows PowerShell 中调用 `lceda-pro.exe` 必须通过管道（`| Out-String`）或 `Start-Process -Wait -RedirectStandardOutput` / Python `subprocess.run` 捕获输出，不可直接 `$x = & lceda-pro ...`。
-- 禁止关闭用户未保存的 GUI 窗口；仅关闭由 CLI 创建的独立测试会话。
+- 禁止关闭用户未保存的 GUI 窗口；所有板子绘制或修改完成后，**默认保留可见的嘉立创 EDA 窗口并聚焦到前台（`activate`）**，供用户第一时间直观审查，严禁在后台黑盒跑完即销毁窗口（仅在显式自动化无头测试时才关闭临时测试会话）。
 
 ## 5. 验收与诚实报告原则
 - 所有验收项（T01–T08）必须基于真实命令、真实工程与真实产物，记录时间、工具名、工程/会话 ID、返回值与证据路径。
