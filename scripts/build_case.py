@@ -41,6 +41,8 @@ def main() -> int:
         "pcb_outline_created": (report.get("pcb") or {}).get("outlineCreated"),
         "pcb_footprints": (report.get("pcb") or {}).get("footprintCount"),
         "pcb_moved": (report.get("pcb") or {}).get("movedCount"),
+        "pcb_routing": (report.get("pcb") or {}).get("routingResult"),
+        "pcb_pour": (report.get("pcb") or {}).get("pourResult"),
         "artifacts": report.get("artifacts"),
     }
     print(json.dumps(summary, indent=2, ensure_ascii=False))

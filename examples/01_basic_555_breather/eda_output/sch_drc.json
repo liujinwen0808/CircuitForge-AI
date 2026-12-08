@@ -1,0 +1,102 @@
+[
+  {
+    "type": "warn",
+    "rule": "FLAGTONET",
+    "primitives": [
+      {
+        "primitiveId": "05c910d11c76ef05",
+        "sheet": "26eadf16a441e1a8",
+        "name": "GND($1I3)"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "FLAGTONET",
+    "primitives": [
+      {
+        "primitiveId": "81198a1d7b16c15c",
+        "sheet": "26eadf16a441e1a8",
+        "name": "GND($1I4)"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "ONENETNAME",
+    "net": "VBUS_5V、CC1",
+    "primitives": [
+      {
+        "primitiveId": "a8808cb2293dfd6f",
+        "sheet": "26eadf16a441e1a8",
+        "name": "$1N2"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "ONENETNAME",
+    "net": "CC2、VBUS_5V",
+    "primitives": [
+      {
+        "primitiveId": "f87c91c60a3cbb39",
+        "sheet": "26eadf16a441e1a8",
+        "name": "$1N3"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "ONENETNAME",
+    "net": "VDD_SW、VBAT",
+    "primitives": [
+      {
+        "primitiveId": "eeb12518f9fdf0ad",
+        "sheet": "26eadf16a441e1a8",
+        "name": "$1N36"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+      {
+        "primitiveId": "79daabf9076d2d6e-e20",
+        "sheet": "26eadf16a441e1a8",
+        "designator": "J1",
+        "name": "B7"
+      },
+      {
+        "primitiveId": "79daabf9076d2d6e-e24",
+        "sheet": "26eadf16a441e1a8",
+        "designator": "J1",
+        "name": "A6"
+      },
+      {
+        "primitiveId": "79daabf9076d2d6e-e28",
+        "sheet": "26eadf16a441e1a8",
+        "designator": "J1",
+        "name": "A7"
+      },
+      {
+        "primitiveId": "79daabf9076d2d6e-e32",
+        "sheet": "26eadf16a441e1a8",
+        "designator": "J1",
+        "name": "B6"
+      },
+      {
+        "primitiveId": "79daabf9076d2d6e-e36",
+        "sheet": "26eadf16a441e1a8",
+        "designator": "J1",
+        "name": "A8"
+      },
+      {
+        "primitiveId": "972a32e789031421-e7",
+        "sheet": "26eadf16a441e1a8",
+        "designator": "U2",
+        "name": "7"
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "design_name": "01_basic_555_breather",
+  "revision": "r1",
+  "passed": true,
+  "status": "PASS",
+  "summary": {
+    "error_count": 0,
+    "warning_count": 0,
+    "total_bom_cost_cny": 2.56,
+    "power_rails": [
+      {
+        "name": "VBUS_5V",
+        "voltage_v": 5.0,
+        "peak_ma": 400.0,
+        "max_ma": 500.0
+      },
+      {
+        "name": "VBAT_3V7",
+        "voltage_v": 3.7,
+        "peak_ma": 30.0,
+        "max_ma": 300.0
+      }
+    ]
+  },
+  "findings": []
+}

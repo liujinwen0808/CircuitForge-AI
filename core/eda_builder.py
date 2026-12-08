@@ -295,6 +295,76 @@ for (const pc of (pcbComps || [])) {
 }
 
 await eda.pcb_Document.save();
+
+// Optional 1:1 module silkscreen courtyard overlays
+let courtyardsDrawn = 0;
+for (const m of (bp.silkscreen_courtyards || [])) {
+  const layer = m.side === 'bottom' ? 4 : 3;
+  const xMil = Math.round(m.x0_mm * MM_TO_MIL * 100) / 100;
+  const yTopMil = -Math.round((bo.height - (m.y0_mm + m.h_mm)) * MM_TO_MIL * 100) / 100;
+  const mwMil = Math.round(m.w_mm * MM_TO_MIL * 100) / 100;
+  const mhMil = Math.round(m.h_mm * MM_TO_MIL * 100) / 100;
+  try {
+    const poly = eda.pcb_MathPolygon.createPolygon(['R', xMil, yTopMil, mwMil, mhMil, 0, 0]);
+    if (poly && await eda.pcb_PrimitivePolyline.create('', layer, poly, 8)) courtyardsDrawn++;
+    if (m.label) {
+      const cxMil = Math.round((m.x0_mm + m.w_mm / 2.0) * MM_TO_MIL * 100) / 100;
+      const cyMil = -Math.round((bo.height - (m.y0_mm + m.h_mm / 2.0)) * MM_TO_MIL * 100) / 100;
+      await eda.pcb_PrimitiveString.create(layer, cxMil, cyMil, m.label, '', 40, 6, 5, 0, false, 0, m.side === 'bottom', false);
+    }
+  } catch (_) {}
+}
+
+// Optional real PCB Auto-Routing via official startAutoRouting job API
+let routingResult = null;
+if (bp.auto_route) {
+  try {
+    const optVal = bp.auto_route.optimization !== undefined ? bp.auto_route.optimization : 1; // 1=COMPLETION, 2=ULTRA_FAST
+    const props = { cornerStyle: 0, existingPrimitiveMode: 'remove', optimization: optVal };
+    const handle = await eda.pcb_Document.startAutoRouting(props);
+    if (handle && handle.jobId) {
+      let st = null;
+      const maxPolls = bp.auto_route.max_wait_sec || 120;
+      for (let i = 0; i < maxPolls; i++) {
+        await new Promise(r => setTimeout(r, 1000));
+        st = await eda.pcb_Document.getAutoJobStatus(handle.jobId);
+        if (!st) break;
+        const stateStr = String(st.state || st.status || '').toLowerCase();
+        if (['completed', 'done', 'succeeded', 'success', 'failed', 'error', 'cancelled', 'canceled'].includes(stateStr)) {
+          break;
+        }
+      }
+      routingResult = { jobId: handle.jobId, finalStatus: st };
+    } else {
+      routingResult = { fallback: true, result: await eda.pcb_Document.autoRouting(props) };
+    }
+  } catch (e) {
+    routingResult = { error: String(e) };
+  }
+}
+
+// Optional real Bottom-Layer GND Copper Pour (respecting top antenna/ToF keepout!)
+let pourResult = null;
+if (bp.gnd_pour && bp.gnd_pour.enabled) {
+  try {
+    const margin = (bp.gnd_pour.margin_mm !== undefined ? bp.gnd_pour.margin_mm : 0.6);
+    const keepoutTop = (bp.gnd_pour.keepout_top_mm || 0.0);
+    const pxMil = Math.round(margin * MM_TO_MIL * 100) / 100;
+    const pyTopMil = -Math.round(Math.max(margin, keepoutTop) * MM_TO_MIL * 100) / 100;
+    const pwMil = Math.round((bo.width - 2 * margin) * MM_TO_MIL * 100) / 100;
+    const phMil = Math.round((bo.height - margin - Math.max(margin, keepoutTop)) * MM_TO_MIL * 100) / 100;
+    const cpoly = eda.pcb_MathPolygon.createComplexPolygon([['R', pxMil, pyTopMil, pwMil, phMil, 0, 0]]);
+    const pourLayer = bp.gnd_pour.layer || 2; // 2 = BOTTOM
+    const pourNet = bp.gnd_pour.net || 'GND';
+    const pourObj = await eda.pcb_PrimitivePour.create(pourNet, pourLayer, cpoly, 'solid', false, 'GND_BOT', 1);
+    await eda.pcb_PrimitivePour.rebuildAllCopperRegions();
+    pourResult = { created: Boolean(pourObj), net: pourNet, layer: pourLayer, keepoutTopMm: keepoutTop };
+  } catch (e) {
+    pourResult = { error: String(e) };
+  }
+}
+
+await eda.pcb_Document.save();
 try { await eda.pcb_Document.zoomToBoardOutline(); } catch (_) {
   try { await eda.dmt_EditorControl.zoomToAllPrimitives(); } catch (_) {}
 }
@@ -344,6 +414,9 @@ return {
   boardSizeMil: [wMil, hMil],
   footprintCount: pcbFootprints.length,
   movedCount,
+  courtyardsDrawn,
+  routingResult,
+  pourResult,
   pcbFootprints,
   pcbDrc,
   pcbPng,
@@ -421,7 +494,7 @@ def build_from_blueprint(
                 sid,
                 _SYNTH_SCHEMATIC_JS,
                 args_obj={"blueprint": bp, "slug": slug},
-                timeout_ms=180000,
+                timeout_ms=240000,
             )["value"]
 
             artifacts: dict[str, Any] = {}
@@ -446,7 +519,7 @@ def build_from_blueprint(
                     "pcbUuid": sch_res.get("pcbUuid"),
                     "slug": slug,
                 },
-                timeout_ms=180000,
+                timeout_ms=240000,
             )["value"]
 
             artifacts["pcb_png"] = _save_b64_artifact(pcb_res.pop("pcbPng", None), output_dir / "pcb_preview.png")

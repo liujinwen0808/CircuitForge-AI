@@ -1,0 +1,410 @@
+{
+  "timestamp": "2026-12-08T14:24:02.703239+00:00",
+  "blueprint": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\blueprint.json",
+  "slug": "case01-555-breather-20261208-222402",
+  "rules_audit": {
+    "design_name": "01_basic_555_breather",
+    "revision": "r1",
+    "passed": true,
+    "status": "PASS",
+    "summary": {
+      "error_count": 0,
+      "warning_count": 0,
+      "total_bom_cost_cny": 2.56,
+      "power_rails": [
+        {
+          "name": "VBUS_5V",
+          "voltage_v": 5.0,
+          "peak_ma": 400.0,
+          "max_ma": 500.0
+        },
+        {
+          "name": "VBAT_3V7",
+          "voltage_v": 3.7,
+          "peak_ma": 30.0,
+          "max_ma": 300.0
+        }
+      ]
+    },
+    "findings": []
+  },
+  "schematic": {
+    "projUuid": "41b16aa81ebf31c4be1b1105e5ccb172b7bf8f1a74aa87b55f17f858e39873eb",
+    "schUuid": "12ee631c7fba61e6",
+    "pageUuid": "26eadf16a441e1a8",
+    "pcbUuid": "cbe432afd2f1a6df",
+    "boardName": "Board1",
+    "placedCount": 22,
+    "wireCountCreated": 67,
+    "labelCountCreated": 67,
+    "placedRecords": [
+      {
+        "ref": "J1",
+        "lcsc": "C2765186",
+        "partName": "TYPE-C 16PIN 2MD(073)",
+        "primitiveId": "79daabf9076d2d6e",
+        "pinCount": 14,
+        "wiredPins": 8
+      },
+      {
+        "ref": "R1",
+        "lcsc": "C23186",
+        "partName": "0603WAF5101T5E",
+        "primitiveId": "524dfafb4b6a41c2",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R2",
+        "lcsc": "C23186",
+        "partName": "0603WAF5101T5E",
+        "primitiveId": "f94b6e59347107c6",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C1",
+        "lcsc": "C19702",
+        "partName": "CL10A106KP8NNNC",
+        "primitiveId": "6f5ef9be7bcf3e38",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "U1",
+        "lcsc": "C16581",
+        "partName": "TP4056-42-ESOP8",
+        "primitiveId": "d850f1ca7b87da7b",
+        "pinCount": 9,
+        "wiredPins": 9
+      },
+      {
+        "ref": "R3",
+        "lcsc": "C23162",
+        "partName": "0603WAF4701T5E",
+        "primitiveId": "6b4df7b1dcef33f4",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R4",
+        "lcsc": "C21190",
+        "partName": "0603WAF1001T5E",
+        "primitiveId": "c81a3bf700514f2f",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "D1",
+        "lcsc": "C84256",
+        "partName": "NCD0805R1",
+        "primitiveId": "e246ae214361464a",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R5",
+        "lcsc": "C21190",
+        "partName": "0603WAF1001T5E",
+        "primitiveId": "bc3af89a335ba071",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "D2",
+        "lcsc": "C2297",
+        "partName": "KT-0805G",
+        "primitiveId": "fe07424b1abde564",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C2",
+        "lcsc": "C19702",
+        "partName": "CL10A106KP8NNNC",
+        "primitiveId": "b23a37f6e9c760fc",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "J2",
+        "lcsc": "C131337",
+        "partName": "B2B-PH-K-S(LF)(SN)",
+        "primitiveId": "a67bc32875aac32a",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "SW1",
+        "lcsc": "C128955",
+        "partName": "K3-1296S-E1",
+        "primitiveId": "39714460cf06b1fc",
+        "pinCount": 7,
+        "wiredPins": 6
+      },
+      {
+        "ref": "U2",
+        "lcsc": "C7593",
+        "partName": "NE555DR_C7593",
+        "primitiveId": "972a32e789031421",
+        "pinCount": 8,
+        "wiredPins": 7
+      },
+      {
+        "ref": "R6",
+        "lcsc": "C25819",
+        "partName": "0603WAF4702T5E",
+        "primitiveId": "a29e1f3471e4ecf5",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C3",
+        "lcsc": "C59461",
+        "partName": "CL10A226MQ8NRNC",
+        "primitiveId": "244956bad7ea522a",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C4",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "59d1d9af6e6a401a",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C5",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "dc0152ce415e06ed",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R7",
+        "lcsc": "C21190",
+        "partName": "0603WAF1001T5E",
+        "primitiveId": "116a18e81a173225",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "Q1",
+        "lcsc": "C2146",
+        "partName": "S8050 J3Y(RANGE:200-350)",
+        "primitiveId": "71f1455bb31b4df1",
+        "pinCount": 3,
+        "wiredPins": 3
+      },
+      {
+        "ref": "D3",
+        "lcsc": "C2293",
+        "partName": "KT-0805B",
+        "primitiveId": "bd02b8857944d035",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R8",
+        "lcsc": "C22775",
+        "partName": "0603WAF1000T5E",
+        "primitiveId": "20a85612fcbb3c7a",
+        "pinCount": 2,
+        "wiredPins": 2
+      }
+    ]
+  },
+  "pcb": {
+    "imported": true,
+    "outlineCreated": true,
+    "outlineError": null,
+    "boardSizeMil": [
+      1968.5,
+      1377.95
+    ],
+    "footprintCount": 22,
+    "movedCount": 22,
+    "courtyardsDrawn": 0,
+    "routingResult": {
+      "jobId": "autoroute-1",
+      "finalStatus": {
+        "jobId": "autoroute-1",
+        "state": "completed",
+        "progress": 100
+      }
+    },
+    "pourResult": {
+      "created": true,
+      "net": "GND",
+      "layer": 2,
+      "keepoutTopMm": 0
+    },
+    "pcbFootprints": [
+      {
+        "ref": "C1",
+        "pid": "25dde0d6e6c4ca1c",
+        "positioned": true
+      },
+      {
+        "ref": "C2",
+        "pid": "48196ccaac73a43f",
+        "positioned": true
+      },
+      {
+        "ref": "C3",
+        "pid": "5e90328c4e1522a4",
+        "positioned": true
+      },
+      {
+        "ref": "C4",
+        "pid": "71587cc50840ce24",
+        "positioned": true
+      },
+      {
+        "ref": "C5",
+        "pid": "7b12b611088edd4c",
+        "positioned": true
+      },
+      {
+        "ref": "D1",
+        "pid": "a56eb64e6e1242d9",
+        "positioned": true
+      },
+      {
+        "ref": "D2",
+        "pid": "d0ed8c4f44938b08",
+        "positioned": true
+      },
+      {
+        "ref": "D3",
+        "pid": "76dd92d6ec06d148",
+        "positioned": true
+      },
+      {
+        "ref": "J1",
+        "pid": "c28c0581eec1532d",
+        "positioned": true
+      },
+      {
+        "ref": "J2",
+        "pid": "3dee3380e949f38b",
+        "positioned": true
+      },
+      {
+        "ref": "Q1",
+        "pid": "6151a7adcf3e568b",
+        "positioned": true
+      },
+      {
+        "ref": "R1",
+        "pid": "1ce96f581d3aeb83",
+        "positioned": true
+      },
+      {
+        "ref": "R2",
+        "pid": "7effedc0326c463b",
+        "positioned": true
+      },
+      {
+        "ref": "R3",
+        "pid": "1940eb56489f8c31",
+        "positioned": true
+      },
+      {
+        "ref": "R4",
+        "pid": "d100f95605114b25",
+        "positioned": true
+      },
+      {
+        "ref": "R5",
+        "pid": "761837d83f9a9ee5",
+        "positioned": true
+      },
+      {
+        "ref": "R6",
+        "pid": "1a2373cb68504d17",
+        "positioned": true
+      },
+      {
+        "ref": "R7",
+        "pid": "7a302d6bf874dd01",
+        "positioned": true
+      },
+      {
+        "ref": "R8",
+        "pid": "087b64c56af89c5b",
+        "positioned": true
+      },
+      {
+        "ref": "SW1",
+        "pid": "3407b0635d9cca22",
+        "positioned": true
+      },
+      {
+        "ref": "U1",
+        "pid": "5008d00c87d836af",
+        "positioned": true
+      },
+      {
+        "ref": "U2",
+        "pid": "6ace85efadcfd8f9",
+        "positioned": true
+      }
+    ]
+  },
+  "artifacts": {
+    "schematic_png": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\schematic.png",
+      "original_name": "case01-555-breather-20261208-222402_schematic.png",
+      "size_bytes": 591879
+    },
+    "bom_csv": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\bom.csv",
+      "original_name": "case01-555-breather-20261208-222402_bom.csv",
+      "size_bytes": 2722
+    },
+    "netlist": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\netlist.net",
+      "original_name": "case01-555-breather-20261208-222402_netlist.net",
+      "size_bytes": 27352
+    },
+    "sch_drc": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\sch_drc.json",
+      "finding_count": 6
+    },
+    "pcb_png": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\pcb_preview.png",
+      "original_name": "case01-555-breather-20261208-222402_pcb.png",
+      "size_bytes": 188481
+    },
+    "gerber_zip": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\gerber.zip",
+      "original_name": "case01-555-breather-20261208-222402_gerber",
+      "size_bytes": 48545
+    },
+    "cpl_csv": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\cpl.csv",
+      "original_name": "case01-555-breather-20261208-222402_cpl",
+      "size_bytes": 9118
+    },
+    "pcb_drc": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\01_basic_555_breather\\eda_output\\pcb_drc.json"
+    }
+  },
+  "session_id": "203df35c-445d-4193-996a-9e2ce2313a18",
+  "project_uuid": "41b16aa81ebf31c4be1b1105e5ccb172b7bf8f1a74aa87b55f17f858e39873eb",
+  "close_session": {
+    "kept_alive_for_user_inspection": true,
+    "sessionId": "203df35c-445d-4193-996a-9e2ce2313a18"
+  }
+}

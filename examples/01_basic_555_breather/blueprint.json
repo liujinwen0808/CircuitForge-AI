@@ -1,0 +1,277 @@
+{
+  "project_name": "CircuitForge Case01 555 Breather",
+  "project_slug": "case01-555-breather",
+  "description": "CircuitForge AI Competition Case 01: Type-C rechargeable Li-ion NE555 breathing LED board (50x35mm 2-layer PCB, all verified LCSC parts, auto-routed + GND pour + DRC=0)",
+  "board_outline_mm": {
+    "width": 50.0,
+    "height": 35.0,
+    "corner_radius": 2.5
+  },
+  "auto_route": {
+    "optimization": 1,
+    "max_wait_sec": 90
+  },
+  "gnd_pour": {
+    "enabled": true,
+    "net": "GND",
+    "layer": 2,
+    "margin_mm": 0.5,
+    "keepout_top_mm": 0.0
+  },
+  "section_titles": [
+    {"x": 60, "y": 730, "text": "1. USB TYPE-C 5V INPUT & CC1/CC2 5.1k PULL-DOWNS"},
+    {"x": 380, "y": 730, "text": "2. TP4056 LI-ION CHARGER (255mA SAFE) + BATTERY + SWITCH"},
+    {"x": 760, "y": 730, "text": "3. NE555 SYMMETRICAL BREATHING OSCILLATOR + S8050 DRIVER"}
+  ],
+  "components": [
+    {
+      "ref": "J1",
+      "lcsc": "C2765186",
+      "x": 140,
+      "y": 560,
+      "stub_len": 25,
+      "pin_nets": {
+        "A1B12": "GND",
+        "B1A12": "GND",
+        "13": "GND",
+        "14": "GND",
+        "A4B9": "VBUS_5V",
+        "B4A9": "VBUS_5V",
+        "A5": "CC1",
+        "B5": "CC2"
+      },
+      "pcb_xy_mm": [5.5, 22.0],
+      "pcb_rot": 270
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C23186",
+      "x": 130,
+      "y": 350,
+      "stub_len": 20,
+      "pin_nets": {"1": "CC1", "2": "GND"},
+      "pcb_xy_mm": [13.0, 26.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C23186",
+      "x": 130,
+      "y": 280,
+      "stub_len": 20,
+      "pin_nets": {"1": "CC2", "2": "GND"},
+      "pcb_xy_mm": [13.0, 22.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C19702",
+      "x": 260,
+      "y": 350,
+      "stub_len": 20,
+      "pin_nets": {"1": "VBUS_5V", "2": "GND"},
+      "pcb_xy_mm": [13.0, 18.0],
+      "pcb_rot": 0
+    },
+
+    {
+      "ref": "U1",
+      "lcsc": "C16581",
+      "x": 490,
+      "y": 580,
+      "stub_len": 25,
+      "pin_nets": {
+        "1": "GND",
+        "2": "TP_PROG",
+        "3": "GND",
+        "4": "VBUS_5V",
+        "5": "VBAT",
+        "6": "LED_STDBY_K",
+        "7": "LED_CHRG_K",
+        "8": "VBUS_5V",
+        "9": "GND"
+      },
+      "pcb_xy_mm": [22.0, 22.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C23162",
+      "x": 440,
+      "y": 430,
+      "stub_len": 20,
+      "pin_nets": {"1": "TP_PROG", "2": "GND"},
+      "pcb_xy_mm": [22.0, 14.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C21190",
+      "x": 440,
+      "y": 350,
+      "stub_len": 20,
+      "pin_nets": {"1": "VBUS_5V", "2": "LED_CHRG_A"},
+      "pcb_xy_mm": [18.0, 30.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C84256",
+      "x": 570,
+      "y": 350,
+      "stub_len": 20,
+      "pin_nets": {"2": "LED_CHRG_A", "1": "LED_CHRG_K"},
+      "pcb_xy_mm": [23.5, 30.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C21190",
+      "x": 440,
+      "y": 280,
+      "stub_len": 20,
+      "pin_nets": {"1": "VBUS_5V", "2": "LED_STDBY_A"},
+      "pcb_xy_mm": [29.5, 30.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "D2",
+      "lcsc": "C2297",
+      "x": 570,
+      "y": 280,
+      "stub_len": 20,
+      "pin_nets": {"2": "LED_STDBY_A", "1": "LED_STDBY_K"},
+      "pcb_xy_mm": [35.0, 30.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C19702",
+      "x": 640,
+      "y": 580,
+      "stub_len": 20,
+      "pin_nets": {"1": "VBAT", "2": "GND"},
+      "pcb_xy_mm": [27.5, 19.0],
+      "pcb_rot": 90
+    },
+    {
+      "ref": "J2",
+      "lcsc": "C131337",
+      "x": 640,
+      "y": 460,
+      "stub_len": 25,
+      "pin_nets": {"1": "VBAT", "2": "GND"},
+      "pcb_xy_mm": [10.0, 7.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "SW1",
+      "lcsc": "C128955",
+      "x": 510,
+      "y": 170,
+      "stub_len": 20,
+      "pin_nets": {"2": "VBAT", "3": "VDD_SW", "4": "GND", "5": "GND", "6": "GND", "7": "GND"},
+      "pcb_xy_mm": [24.0, 5.5],
+      "pcb_rot": 0
+    },
+
+    {
+      "ref": "U2",
+      "lcsc": "C7593",
+      "x": 860,
+      "y": 580,
+      "stub_len": 25,
+      "pin_nets": {
+        "8": "VDD_SW",
+        "4": "VDD_SW",
+        "1": "GND",
+        "5": "NE555_CONT",
+        "3": "NE555_OUT",
+        "2": "RC_WAVE",
+        "6": "RC_WAVE"
+      },
+      "pcb_xy_mm": [35.5, 20.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R6",
+      "lcsc": "C25819",
+      "x": 850,
+      "y": 430,
+      "stub_len": 20,
+      "pin_nets": {"1": "NE555_OUT", "2": "RC_WAVE"},
+      "pcb_xy_mm": [35.5, 12.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C3",
+      "lcsc": "C59461",
+      "x": 980,
+      "y": 430,
+      "stub_len": 20,
+      "pin_nets": {"1": "RC_WAVE", "2": "GND"},
+      "pcb_xy_mm": [41.5, 12.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C4",
+      "lcsc": "C14663",
+      "x": 850,
+      "y": 350,
+      "stub_len": 20,
+      "pin_nets": {"1": "NE555_CONT", "2": "GND"},
+      "pcb_xy_mm": [31.5, 15.5],
+      "pcb_rot": 90
+    },
+    {
+      "ref": "C5",
+      "lcsc": "C14663",
+      "x": 980,
+      "y": 350,
+      "stub_len": 20,
+      "pin_nets": {"1": "VDD_SW", "2": "GND"},
+      "pcb_xy_mm": [35.5, 25.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R7",
+      "lcsc": "C21190",
+      "x": 820,
+      "y": 240,
+      "stub_len": 20,
+      "pin_nets": {"1": "RC_WAVE", "2": "Q1_BASE"},
+      "pcb_xy_mm": [42.0, 18.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "Q1",
+      "lcsc": "C2146",
+      "x": 930,
+      "y": 240,
+      "stub_len": 20,
+      "pin_nets": {"3": "VDD_SW", "1": "Q1_BASE", "2": "LED_BREATH_A"},
+      "pcb_xy_mm": [44.0, 23.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "D3",
+      "lcsc": "C2293",
+      "x": 1035,
+      "y": 280,
+      "stub_len": 20,
+      "pin_nets": {"2": "LED_BREATH_A", "1": "LED_BREATH_K"},
+      "pcb_xy_mm": [44.0, 30.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R8",
+      "lcsc": "C22775",
+      "x": 1035,
+      "y": 210,
+      "stub_len": 20,
+      "pin_nets": {"1": "LED_BREATH_K", "2": "GND"},
+      "pcb_xy_mm": [44.0, 7.5],
+      "pcb_rot": 0
+    }
+  ]
+}
