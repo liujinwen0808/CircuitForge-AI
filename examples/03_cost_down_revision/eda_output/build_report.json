@@ -1,0 +1,498 @@
+{
+  "timestamp": "2026-12-08T15:15:11.162857+00:00",
+  "blueprint": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\blueprint.json",
+  "slug": "case03-esp32c3-envnode-20261208-231511",
+  "rules_audit": {
+    "design_name": "03_cost_down_revision",
+    "revision": "r2_cost_down",
+    "passed": true,
+    "status": "PASS",
+    "summary": {
+      "error_count": 0,
+      "warning_count": 0,
+      "total_bom_cost_cny": 19.67,
+      "power_rails": [
+        {
+          "name": "3V3_MAIN",
+          "voltage_v": 3.3,
+          "peak_ma": 382.6,
+          "max_ma": 1500.0
+        }
+      ]
+    },
+    "findings": []
+  },
+  "schematic": {
+    "projUuid": "98adca2c512e115e9db11508025af0280869785dcef479a4c45aeb3e94ccc6a7",
+    "schUuid": "e726ff9485ad9a6d",
+    "pageUuid": "fb443c9e14e34604",
+    "pcbUuid": "a43f94703abfd604",
+    "boardName": "Board1",
+    "uniqueLcscCount": 18,
+    "placedCount": 29,
+    "wireCountCreated": 101,
+    "labelCountCreated": 101,
+    "placedRecords": [
+      {
+        "ref": "J_USB",
+        "lcsc": "C2765186",
+        "partName": "TYPE-C 16PIN 2MD(073)",
+        "primitiveId": "df35c31a357c2db1",
+        "pinCount": 14,
+        "wiredPins": 12
+      },
+      {
+        "ref": "R_CC1",
+        "lcsc": "C23186",
+        "partName": "0603WAF5101T5E",
+        "primitiveId": "1ea4435941504a4d",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_CC2",
+        "lcsc": "C23186",
+        "partName": "0603WAF5101T5E",
+        "primitiveId": "916b620b6652fafa",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_IN1",
+        "lcsc": "C19702",
+        "partName": "CL10A106KP8NNNC",
+        "primitiveId": "faf434fff4a01d78",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_IN2",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "93ab6bf4f9b3f845",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "U_BUCK",
+        "lcsc": "C780769",
+        "partName": "AP63203WU-7",
+        "primitiveId": "63aadc043c6ed33f",
+        "pinCount": 6,
+        "wiredPins": 6
+      },
+      {
+        "ref": "R_BEN",
+        "lcsc": "C25803",
+        "partName": "0603WAF1003T5E",
+        "primitiveId": "6db46dac4a05ab47",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_BST",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "f5f44763741efdce",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "L_BUCK",
+        "lcsc": "C408409",
+        "partName": "MWSA0503S-3R3MT",
+        "primitiveId": "fee533d27ba90387",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_OUT1",
+        "lcsc": "C59461",
+        "partName": "CL10A226MQ8NRNC",
+        "primitiveId": "866bd7891217e296",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_OUT2",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "e626ccc9b5b63336",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "SW_RST",
+        "lcsc": "C318884",
+        "partName": "TS-1187A-B-A-B",
+        "primitiveId": "a1252b22b2a1b0c6",
+        "pinCount": 4,
+        "wiredPins": 2
+      },
+      {
+        "ref": "SW_BOOT",
+        "lcsc": "C318884",
+        "partName": "TS-1187A-B-A-B",
+        "primitiveId": "3903336c89bbef6b",
+        "pinCount": 4,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_EN",
+        "lcsc": "C25804",
+        "partName": "0603WAF1002T5E",
+        "primitiveId": "b4cc4984249e22c6",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_EN",
+        "lcsc": "C15849",
+        "partName": "CL10A105KB8NNNC",
+        "primitiveId": "1f77fcf8b8eb854e",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_BOOT",
+        "lcsc": "C25804",
+        "partName": "0603WAF1002T5E",
+        "primitiveId": "f17a2427968afb29",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_IO8",
+        "lcsc": "C25804",
+        "partName": "0603WAF1002T5E",
+        "primitiveId": "6a8138055861e064",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "U_MCU",
+        "lcsc": "C2838502",
+        "partName": "ESP32-C3-MINI-1-N4",
+        "primitiveId": "6f73d54dd15182f4",
+        "pinCount": 53,
+        "wiredPins": 21
+      },
+      {
+        "ref": "C_MCU1",
+        "lcsc": "C19702",
+        "partName": "CL10A106KP8NNNC",
+        "primitiveId": "7624d4101c93b9ea",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "C_MCU2",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "e7b91d531a7c39fc",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_LED",
+        "lcsc": "C21190",
+        "partName": "0603WAF1001T5E",
+        "primitiveId": "db08d08ec7e48f62",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "D_STAT",
+        "lcsc": "C2293",
+        "partName": "KT-0805B",
+        "primitiveId": "69da086ff64b757a",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "U_AHT20",
+        "lcsc": "C2757850",
+        "partName": "AHT20",
+        "primitiveId": "23112c0f5d492c72",
+        "pinCount": 6,
+        "wiredPins": 4
+      },
+      {
+        "ref": "C_AHT",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "8a11dbc99e509476",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "U_BMP280",
+        "lcsc": "C83291",
+        "partName": "BMP280",
+        "primitiveId": "d7ecc1b92ff8b042",
+        "pinCount": 8,
+        "wiredPins": 8
+      },
+      {
+        "ref": "C_BMP",
+        "lcsc": "C14663",
+        "partName": "CC0603KRX7R9BB104",
+        "primitiveId": "6ecfc3c9ff3e877d",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_SDA",
+        "lcsc": "C23162",
+        "partName": "0603WAF4701T5E",
+        "primitiveId": "896f950d3f2fb745",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "R_SCL",
+        "lcsc": "C23162",
+        "partName": "0603WAF4701T5E",
+        "primitiveId": "0ef1d6ee9c702abc",
+        "pinCount": 2,
+        "wiredPins": 2
+      },
+      {
+        "ref": "J_OLED",
+        "lcsc": "C124378",
+        "partName": "B-2100S04P-A110",
+        "primitiveId": "7f3c286c99bee61a",
+        "pinCount": 4,
+        "wiredPins": 4
+      }
+    ]
+  },
+  "pcb": {
+    "pcbTab": "a43f94703abfd604@98adca2c512e115e9db11508025af0280869785dcef479a4c45aeb3e94ccc6a7",
+    "imported": true,
+    "outlineCreated": true,
+    "outlineError": null,
+    "boardSizeMil": [
+      2165.35,
+      1496.06
+    ],
+    "footprintCount": 29,
+    "movedCount": 29,
+    "courtyardsDrawn": 0,
+    "routingResult": {
+      "jobId": "fe-auto-mxeuh3lb-k8i23k",
+      "finalStatus": {
+        "jobId": "fe-auto-mxeuh3lb-k8i23k",
+        "state": "completed",
+        "progress": 100,
+        "partial": false
+      }
+    },
+    "pourResult": {
+      "created": true,
+      "net": "GND",
+      "layer": 2,
+      "keepoutTopMm": 9
+    },
+    "pcbFootprints": [
+      {
+        "ref": "C_AHT",
+        "pid": "5a0f795cfa5917a4",
+        "positioned": true
+      },
+      {
+        "ref": "C_BMP",
+        "pid": "6cb12efbe789771f",
+        "positioned": true
+      },
+      {
+        "ref": "C_BST",
+        "pid": "99374fd6d36eaff6",
+        "positioned": true
+      },
+      {
+        "ref": "C_EN",
+        "pid": "68135ec50ab56df8",
+        "positioned": true
+      },
+      {
+        "ref": "C_IN1",
+        "pid": "ac51678a9004db17",
+        "positioned": true
+      },
+      {
+        "ref": "C_IN2",
+        "pid": "994a6959afa73f90",
+        "positioned": true
+      },
+      {
+        "ref": "C_MCU1",
+        "pid": "ded12f6070a1fb20",
+        "positioned": true
+      },
+      {
+        "ref": "C_MCU2",
+        "pid": "68325ee3eb39f621",
+        "positioned": true
+      },
+      {
+        "ref": "C_OUT1",
+        "pid": "28665c78fc38dae0",
+        "positioned": true
+      },
+      {
+        "ref": "C_OUT2",
+        "pid": "330bd3d0ed40d5b8",
+        "positioned": true
+      },
+      {
+        "ref": "D_STAT",
+        "pid": "0a4a40192b25a0de",
+        "positioned": true
+      },
+      {
+        "ref": "J_OLED",
+        "pid": "752f8b509b1e4591",
+        "positioned": true
+      },
+      {
+        "ref": "J_USB",
+        "pid": "10df1e5852c5a6b2",
+        "positioned": true
+      },
+      {
+        "ref": "L_BUCK",
+        "pid": "0339126af6655e13",
+        "positioned": true
+      },
+      {
+        "ref": "R_BEN",
+        "pid": "63d08e72833716f5",
+        "positioned": true
+      },
+      {
+        "ref": "R_BOOT",
+        "pid": "26211b8deac59d5b",
+        "positioned": true
+      },
+      {
+        "ref": "R_CC1",
+        "pid": "bdb571139213463c",
+        "positioned": true
+      },
+      {
+        "ref": "R_CC2",
+        "pid": "04799496795a57d8",
+        "positioned": true
+      },
+      {
+        "ref": "R_EN",
+        "pid": "c6876235b6706c9b",
+        "positioned": true
+      },
+      {
+        "ref": "R_IO8",
+        "pid": "a2950808679a4440",
+        "positioned": true
+      },
+      {
+        "ref": "R_LED",
+        "pid": "f4a3491c423e3c3a",
+        "positioned": true
+      },
+      {
+        "ref": "R_SCL",
+        "pid": "655c2f96d21027f5",
+        "positioned": true
+      },
+      {
+        "ref": "R_SDA",
+        "pid": "a59240196abccefa",
+        "positioned": true
+      },
+      {
+        "ref": "SW_BOOT",
+        "pid": "3b09c1cb02d2e14c",
+        "positioned": true
+      },
+      {
+        "ref": "SW_RST",
+        "pid": "fbc9fb4dd27bbb6d",
+        "positioned": true
+      },
+      {
+        "ref": "U_AHT20",
+        "pid": "9e2504059d49bdea",
+        "positioned": true
+      },
+      {
+        "ref": "U_BMP280",
+        "pid": "28cbfdd9f7ba47a5",
+        "positioned": true
+      },
+      {
+        "ref": "U_BUCK",
+        "pid": "fee6bfcab1ba5b06",
+        "positioned": true
+      },
+      {
+        "ref": "U_MCU",
+        "pid": "10c1faddced602e2",
+        "positioned": true
+      }
+    ]
+  },
+  "artifacts": {
+    "schematic_png": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\schematic.png",
+      "original_name": "case03-esp32c3-envnode-20261208-231511_schematic.png",
+      "size_bytes": 550952
+    },
+    "bom_csv": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\bom.csv",
+      "original_name": "case03-esp32c3-envnode-20261208-231511_bom.csv",
+      "size_bytes": 3200
+    },
+    "netlist": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\netlist.net",
+      "original_name": "case03-esp32c3-envnode-20261208-231511_netlist.net",
+      "size_bytes": 35035
+    },
+    "sch_drc": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\sch_drc.json",
+      "finding_count": 125
+    },
+    "pcb_png": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\pcb_preview.png",
+      "original_name": "case03-esp32c3-envnode-20261208-231511_pcb.png",
+      "size_bytes": 386701
+    },
+    "gerber_zip": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\gerber.zip",
+      "original_name": "case03-esp32c3-envnode-20261208-231511_gerber",
+      "size_bytes": 62480
+    },
+    "cpl_csv": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\cpl.csv",
+      "original_name": "case03-esp32c3-envnode-20261208-231511_cpl",
+      "size_bytes": 12136
+    },
+    "pcb_drc": {
+      "status": "EXPORTED",
+      "path": "E:\\GMN\\CircuitForge-AI\\examples\\03_cost_down_revision\\eda_output\\pcb_drc.json"
+    }
+  },
+  "session_id": "183855ad-0fc8-4ab9-bb99-d11a88f82e91",
+  "project_uuid": "98adca2c512e115e9db11508025af0280869785dcef479a4c45aeb3e94ccc6a7",
+  "close_session": {
+    "kept_alive_for_user_inspection": true,
+    "sessionId": "183855ad-0fc8-4ab9-bb99-d11a88f82e91"
+  }
+}

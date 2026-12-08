@@ -1,0 +1,378 @@
+{
+  "project_name": "CircuitForge ESP32C3 EnvNode",
+  "project_slug": "case03-esp32c3-envnode",
+  "description": "Low-cost practical Wi-Fi/BLE desktop environment monitor (ESP32-C3-MINI-1 native USB + AP63203 3.3V Buck + AHT20 0x38 + BMP280 0x76 + SSD1306 OLED 0x3C; 55x38mm 2-layer free-fab, 24mil power tracks, USB diff pair, thermal sensor isolation, antenna keepout)",
+  "board_outline_mm": {
+    "width": 55.0,
+    "height": 38.0,
+    "corner_radius": 2.5
+  },
+  "auto_route": {
+    "optimization": 2,
+    "max_wait_sec": 120,
+    "engineConfig": {
+      "rules": {"width": 10, "clearance": 7, "edge": 14},
+      "classes": [
+        {"name": "POWER", "nets": ["VBUS_5V", "3V3", "BUCK_SW"], "widths": [20, 16, 12], "neck": 8, "priority": 10},
+        {"name": "I2C", "nets": ["I2C_SDA", "I2C_SCL"], "width": 10, "priority": 6}
+      ],
+      "extraPairs": [
+        {"name": "USB_DATA", "p": "USB_DP", "n": "USB_DN"}
+      ]
+    }
+  },
+  "gnd_pour": {
+    "enabled": true,
+    "net": "GND",
+    "layer": 2,
+    "margin_mm": 0.5,
+    "keepout_top_mm": 9.0
+  },
+  "section_titles": [
+    {"x": 45, "y": 755, "text": "1. USB-C NATIVE USB & AP63203 3.3V 2A BUCK"},
+    {"x": 455, "y": 755, "text": "2. ESP32-C3-MINI-1 (NATIVE USB, ZERO CH340)"},
+    {"x": 815, "y": 755, "text": "3. I2C SENSORS (AHT20 0x38 + BMP280 0x76 + OLED 0x3C)"}
+  ],
+  "components": [
+    {
+      "ref": "J_USB",
+      "lcsc": "C2765186",
+      "x": 125,
+      "y": 595,
+      "stub_len": 24,
+      "pin_nets": {
+        "A1B12": "GND",
+        "B1A12": "GND",
+        "13": "GND",
+        "14": "GND",
+        "A4B9": "VBUS_5V",
+        "B4A9": "VBUS_5V",
+        "A5": "CC1",
+        "B5": "CC2",
+        "A6": "USB_DP",
+        "B6": "USB_DP",
+        "A7": "USB_DN",
+        "B7": "USB_DN"
+      },
+      "pcb_xy_mm": [5.5, 22.0],
+      "pcb_rot": 270
+    },
+    {
+      "ref": "R_CC1",
+      "lcsc": "C23186",
+      "x": 95,
+      "y": 415,
+      "stub_len": 18,
+      "pin_nets": {"1": "CC1", "2": "GND"},
+      "pcb_xy_mm": [13.5, 27.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_CC2",
+      "lcsc": "C23186",
+      "x": 95,
+      "y": 355,
+      "stub_len": 18,
+      "pin_nets": {"1": "CC2", "2": "GND"},
+      "pcb_xy_mm": [13.5, 24.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_IN1",
+      "lcsc": "C19702",
+      "x": 230,
+      "y": 415,
+      "stub_len": 18,
+      "pin_nets": {"1": "VBUS_5V", "2": "GND"},
+      "pcb_xy_mm": [13.5, 17.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_IN2",
+      "lcsc": "C14663",
+      "x": 230,
+      "y": 355,
+      "stub_len": 18,
+      "pin_nets": {"1": "VBUS_5V", "2": "GND"},
+      "pcb_xy_mm": [13.5, 14.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "U_BUCK",
+      "lcsc": "C780769",
+      "x": 285,
+      "y": 625,
+      "stub_len": 22,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "BUCK_EN",
+        "3": "VBUS_5V",
+        "4": "GND",
+        "5": "BUCK_SW",
+        "6": "BUCK_BST"
+      },
+      "pcb_xy_mm": [19.0, 16.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_BEN",
+      "lcsc": "C25803",
+      "x": 230,
+      "y": 510,
+      "stub_len": 18,
+      "pin_nets": {"1": "VBUS_5V", "2": "BUCK_EN"},
+      "pcb_xy_mm": [19.0, 21.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_BST",
+      "lcsc": "C14663",
+      "x": 355,
+      "y": 510,
+      "stub_len": 18,
+      "pin_nets": {"1": "BUCK_BST", "2": "BUCK_SW"},
+      "pcb_xy_mm": [21.0, 11.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "L_BUCK",
+      "lcsc": "C408409",
+      "x": 440,
+      "y": 625,
+      "stub_len": 20,
+      "pin_nets": {"1": "BUCK_SW", "2": "3V3"},
+      "pcb_xy_mm": [25.0, 16.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_OUT1",
+      "lcsc": "C59461",
+      "x": 355,
+      "y": 415,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "GND"},
+      "pcb_xy_mm": [25.0, 10.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_OUT2",
+      "lcsc": "C14663",
+      "x": 355,
+      "y": 355,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "GND"},
+      "pcb_xy_mm": [30.5, 10.5],
+      "pcb_rot": 0
+    },
+
+    {
+      "ref": "SW_RST",
+      "lcsc": "C318884",
+      "x": 115,
+      "y": 225,
+      "stub_len": 20,
+      "pin_nets": {"1": "MCU_EN", "3": "GND"},
+      "pcb_xy_mm": [10.0, 5.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "SW_BOOT",
+      "lcsc": "C318884",
+      "x": 275,
+      "y": 225,
+      "stub_len": 20,
+      "pin_nets": {"1": "MCU_BOOT", "3": "GND"},
+      "pcb_xy_mm": [19.0, 5.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_EN",
+      "lcsc": "C25804",
+      "x": 115,
+      "y": 135,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "MCU_EN"},
+      "pcb_xy_mm": [28.0, 32.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_EN",
+      "lcsc": "C15849",
+      "x": 115,
+      "y": 80,
+      "stub_len": 18,
+      "pin_nets": {"1": "MCU_EN", "2": "GND"},
+      "pcb_xy_mm": [23.5, 32.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_BOOT",
+      "lcsc": "C25804",
+      "x": 275,
+      "y": 135,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "MCU_BOOT"},
+      "pcb_xy_mm": [23.5, 27.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_IO8",
+      "lcsc": "C25804",
+      "x": 275,
+      "y": 80,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "STRAP_IO8"},
+      "pcb_xy_mm": [28.0, 22.0],
+      "pcb_rot": 0
+    },
+
+    {
+      "ref": "U_MCU",
+      "lcsc": "C2838502",
+      "x": 625,
+      "y": 510,
+      "stub_len": 24,
+      "pin_nets": {
+        "1": "GND", "2": "GND", "11": "GND", "14": "GND",
+        "36": "GND", "42": "GND", "48": "GND",
+        "49": "GND", "50": "GND", "51": "GND", "52": "GND", "53": "GND",
+        "3": "3V3",
+        "8": "MCU_EN",
+        "18": "I2C_SDA",
+        "19": "I2C_SCL",
+        "20": "LED_STAT_K",
+        "22": "STRAP_IO8",
+        "23": "MCU_BOOT",
+        "26": "USB_DN",
+        "27": "USB_DP"
+      },
+      "pcb_xy_mm": [40.0, 27.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_MCU1",
+      "lcsc": "C19702",
+      "x": 540,
+      "y": 290,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "GND"},
+      "pcb_xy_mm": [28.0, 29.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_MCU2",
+      "lcsc": "C14663",
+      "x": 690,
+      "y": 290,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "GND"},
+      "pcb_xy_mm": [28.0, 25.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_LED",
+      "lcsc": "C21190",
+      "x": 850,
+      "y": 290,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "LED_STAT_A"},
+      "pcb_xy_mm": [33.5, 16.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "D_STAT",
+      "lcsc": "C2293",
+      "x": 995,
+      "y": 290,
+      "stub_len": 18,
+      "pin_nets": {"2": "LED_STAT_A", "1": "LED_STAT_K"},
+      "pcb_xy_mm": [33.5, 12.0],
+      "pcb_rot": 0
+    },
+
+    {
+      "ref": "U_AHT20",
+      "lcsc": "C2757850",
+      "x": 885,
+      "y": 640,
+      "stub_len": 22,
+      "pin_nets": {
+        "2": "3V3",
+        "3": "I2C_SCL",
+        "4": "I2C_SDA",
+        "5": "GND"
+      },
+      "pcb_xy_mm": [49.5, 13.0],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_AHT",
+      "lcsc": "C14663",
+      "x": 1030,
+      "y": 640,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "GND"},
+      "pcb_xy_mm": [49.5, 17.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "U_BMP280",
+      "lcsc": "C83291",
+      "x": 885,
+      "y": 510,
+      "stub_len": 22,
+      "pin_nets": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "I2C_SDA",
+        "4": "I2C_SCL",
+        "5": "GND",
+        "6": "3V3",
+        "7": "GND",
+        "8": "3V3"
+      },
+      "pcb_xy_mm": [49.5, 6.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "C_BMP",
+      "lcsc": "C14663",
+      "x": 1065,
+      "y": 510,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "GND"},
+      "pcb_xy_mm": [44.5, 6.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_SDA",
+      "lcsc": "C23162",
+      "x": 865,
+      "y": 400,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "I2C_SDA"},
+      "pcb_xy_mm": [39.5, 15.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "R_SCL",
+      "lcsc": "C23162",
+      "x": 1005,
+      "y": 400,
+      "stub_len": 18,
+      "pin_nets": {"1": "3V3", "2": "I2C_SCL"},
+      "pcb_xy_mm": [43.5, 15.5],
+      "pcb_rot": 0
+    },
+    {
+      "ref": "J_OLED",
+      "lcsc": "C124378",
+      "x": 1020,
+      "y": 165,
+      "stub_len": 20,
+      "pin_nets": {"1": "GND", "2": "3V3", "3": "I2C_SCL", "4": "I2C_SDA"},
+      "pcb_xy_mm": [35.0, 5.0],
+      "pcb_rot": 0
+    }
+  ]
+}

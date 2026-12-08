@@ -24,7 +24,7 @@ from core.rules_engine import evaluate_design
 MM_TO_MIL = 39.37007874
 
 
-_SYNTH_SCHEMATIC_JS = r"""
+_SYNTH_SCH_INIT_JS = r"""
 const bp = __CLI__.args.blueprint;
 const slug = __CLI__.args.slug;
 
@@ -58,7 +58,10 @@ if (ready !== 'ready') throw new Error('Project did not reach ready state: ' + r
 
 const boardName = await eda.dmt_Board.createBoard();
 if (!boardName) throw new Error('createBoard failed');
-await eda.dmt_Project.waitForReady();
+await Promise.race([
+  eda.dmt_Project.waitForReady(),
+  new Promise(r => setTimeout(r, 5000))
+]);
 
 const schs = await eda.dmt_Schematic.getAllSchematicsInfo();
 const pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
@@ -69,17 +72,21 @@ const pageUuid = pages[0].uuid;
 const pcbUuid = pcbs && pcbs[0] ? pcbs[0].uuid : null;
 
 const schTab = await eda.dmt_EditorControl.openDocument(pageUuid);
-await eda.dmt_EditorControl.waitForDocumentReady(schTab || pageUuid);
+await Promise.race([
+  eda.dmt_EditorControl.waitForDocumentReady(schTab || pageUuid),
+  new Promise(r => setTimeout(r, 4000))
+]);
 
-// Cache LCSC devices
-const devCache = {};
-for (const c of bp.components) {
-  if (!devCache[c.lcsc]) {
-    const dev = await eda.lib_Device.getByLcscIds(c.lcsc);
-    if (!dev) throw new Error('LCSC device not found: ' + c.lcsc + ' for ' + c.ref);
-    devCache[c.lcsc] = dev;
-  }
-}
+// Cache unique LCSC devices in parallel and keep in session globalThis for chunked placement
+const uniqueLcsc = [...new Set(bp.components.map(c => c.lcsc))];
+const fetchedDevs = await Promise.all(
+  uniqueLcsc.map(async (lcscId) => {
+    const dev = await eda.lib_Device.getByLcscIds(lcscId);
+    if (!dev) throw new Error('LCSC device not found: ' + lcscId);
+    return [lcscId, dev];
+  })
+);
+globalThis.__cfDevCache = Object.fromEntries(fetchedDevs);
 
 // Section titles on schematic canvas
 for (const sec of (bp.section_titles || [])) {
@@ -88,12 +95,31 @@ for (const sec of (bp.section_titles || [])) {
   } catch (_) {}
 }
 
+return {
+  projUuid,
+  schUuid,
+  pageUuid,
+  pcbUuid,
+  boardName,
+  uniqueLcscCount: uniqueLcsc.length,
+};
+"""
+
+
+_SYNTH_SCH_BATCH_JS = r"""
+const batch = __CLI__.args.components || [];
+const devCache = globalThis.__cfDevCache || {};
 const placedRecords = [];
 let wireCountCreated = 0;
 let labelCountCreated = 0;
 
-for (const c of bp.components) {
-  const dev = devCache[c.lcsc];
+for (const c of batch) {
+  let dev = devCache[c.lcsc];
+  if (!dev) {
+    dev = await eda.lib_Device.getByLcscIds(c.lcsc);
+    if (!dev) throw new Error('LCSC device not found: ' + c.lcsc + ' for ' + c.ref);
+    devCache[c.lcsc] = dev;
+  }
   const comp = await eda.sch_PrimitiveComponent.create(
     dev,
     c.x,
@@ -149,9 +175,24 @@ for (const c of bp.components) {
     if (singleCol) {
       // Single-column header: pins face left when px <= c.x, right when px > c.x
       sx = px + (px <= c.x ? -stubLen : stubLen);
-    } else if (singleRow) {
-      // Single-row horizontal component (e.g. R/C): extend outward horizontally
+    } else if (singleRow && pins.length === 2) {
+      // 2-pin horizontal component (R/C/LED): extend outward horizontally
       sx = px + (px < cx ? -stubLen : stubLen);
+    } else if (singleRow && pins.length > 2) {
+      // Multi-pin horizontal switch/connector (e.g. K3-1296S-E1): ALWAYS exit vertically to prevent adjacent-pin shorts!
+      sy = py + (py >= c.y ? stubLen : -stubLen);
+    } else if (Math.abs(px - minX) < 1.5 && (maxX - minX) >= 10) {
+      // Left-side pins of a rectangular IC/connector ALWAYS exit horizontally LEFT (never short adjacent pins!)
+      sx = px - stubLen;
+    } else if (Math.abs(px - maxX) < 1.5 && (maxX - minX) >= 10) {
+      // Right-side pins of a rectangular IC/connector ALWAYS exit horizontally RIGHT
+      sx = px + stubLen;
+    } else if (Math.abs(py - maxY) < 1.5 && (maxY - minY) >= 10) {
+      // Top-edge pins exit UP
+      sy = py + stubLen;
+    } else if (Math.abs(py - minY) < 1.5 && (maxY - minY) >= 10) {
+      // Bottom-edge pins exit DOWN
+      sy = py - stubLen;
     } else {
       const dx = px - cx;
       const dy = py - cy;
@@ -187,9 +228,18 @@ for (const c of bp.components) {
   });
 }
 
+return { placedRecords, wireCountCreated, labelCountCreated };
+"""
+
+
+_SYNTH_SCH_EXPORT_JS = r"""
+const slug = __CLI__.args.slug;
 await eda.sch_Document.save();
-await eda.sch_Document.waitForAllDocsConsistent();
-await eda.dmt_EditorControl.zoomToAllPrimitives();
+await Promise.race([
+  eda.sch_Document.waitForAllDocsConsistent(),
+  new Promise(r => setTimeout(r, 5000))
+]);
+try { await eda.dmt_EditorControl.zoomToAllPrimitives(); } catch (_) {}
 
 async function fileToObj(f) {
   if (!f) return null;
@@ -209,15 +259,6 @@ const netlistFile = await eda.sch_ManufactureData.getNetlistFile(slug + '_netlis
 const schPng = await eda.sch_ManufactureData.getPngFile(slug + '_schematic', { width: 2400 });
 
 return {
-  projUuid,
-  schUuid,
-  pageUuid,
-  pcbUuid,
-  boardName,
-  placedCount: placedRecords.length,
-  wireCountCreated,
-  labelCountCreated,
-  placedRecords,
   schDrc,
   bom: await fileToObj(bomFile),
   netlist: await fileToObj(netlistFile),
@@ -235,7 +276,10 @@ const MM_TO_MIL = 39.37007874;
 
 if (!pcbUuid) throw new Error('No pcbUuid available');
 const pcbTab = await eda.dmt_EditorControl.openDocument(pcbUuid);
-await eda.dmt_EditorControl.waitForDocumentReady(pcbTab || pcbUuid);
+await Promise.race([
+  eda.dmt_EditorControl.waitForDocumentReady(pcbTab || pcbUuid),
+  new Promise(r => setTimeout(r, 4000))
+]);
 
 // Transfer Schematic -> PCB
 const imported = await eda.pcb_Document.importChanges(schUuid || undefined, true);
@@ -316,15 +360,19 @@ for (const m of (bp.silkscreen_courtyards || [])) {
 }
 
 // Optional real PCB Auto-Routing via official startAutoRouting job API
+// Supports per-net power track widths & differential pairs via `engineConfig` (optimization=2 ULTRA_FAST)
 let routingResult = null;
 if (bp.auto_route) {
   try {
     const optVal = bp.auto_route.optimization !== undefined ? bp.auto_route.optimization : 1; // 1=COMPLETION, 2=ULTRA_FAST
     const props = { cornerStyle: 0, existingPrimitiveMode: 'remove', optimization: optVal };
+    if (bp.auto_route.engineConfig) {
+      props.engineConfig = bp.auto_route.engineConfig;
+    }
     const handle = await eda.pcb_Document.startAutoRouting(props);
     if (handle && handle.jobId) {
       let st = null;
-      const maxPolls = bp.auto_route.max_wait_sec || 120;
+      const maxPolls = bp.auto_route.max_wait_sec || 150;
       for (let i = 0; i < maxPolls; i++) {
         await new Promise(r => setTimeout(r, 1000));
         st = await eda.pcb_Document.getAutoJobStatus(handle.jobId);
@@ -368,6 +416,31 @@ await eda.pcb_Document.save();
 try { await eda.pcb_Document.zoomToBoardOutline(); } catch (_) {
   try { await eda.dmt_EditorControl.zoomToAllPrimitives(); } catch (_) {}
 }
+return {
+  pcbTab,
+  imported,
+  outlineCreated,
+  outlineError,
+  boardSizeMil: [wMil, hMil],
+  footprintCount: pcbFootprints.length,
+  movedCount,
+  courtyardsDrawn,
+  routingResult,
+  pourResult,
+  pcbFootprints,
+};
+"""
+
+
+_SYNTH_PCB_EXPORT_JS = r"""
+const pcbUuid = __CLI__.args.pcbUuid;
+const slug = __CLI__.args.slug;
+
+const pcbTab = await eda.dmt_EditorControl.openDocument(pcbUuid);
+await eda.pcb_Document.save();
+try { await eda.pcb_Document.zoomToBoardOutline(); } catch (_) {
+  try { await eda.dmt_EditorControl.zoomToAllPrimitives(); } catch (_) {}
+}
 await new Promise(r => setTimeout(r, 800));
 
 async function blobToObj(f, fallbackName) {
@@ -407,22 +480,7 @@ try {
   cpl = await blobToObj(cf, slug + '_cpl.csv');
 } catch (e) { cpl = { error: String(e) }; }
 
-return {
-  imported,
-  outlineCreated,
-  outlineError,
-  boardSizeMil: [wMil, hMil],
-  footprintCount: pcbFootprints.length,
-  movedCount,
-  courtyardsDrawn,
-  routingResult,
-  pourResult,
-  pcbFootprints,
-  pcbDrc,
-  pcbPng,
-  gerber,
-  cpl,
-};
+return { pcbDrc, pcbPng, gerber, cpl };
 """
 
 
@@ -490,19 +548,50 @@ def build_from_blueprint(
 
     try:
         def _do_eda_build(p: Path) -> dict[str, Any]:
-            sch_res = cli.invoke(
+            sch_init = cli.invoke(
                 sid,
-                _SYNTH_SCHEMATIC_JS,
+                _SYNTH_SCH_INIT_JS,
                 args_obj={"blueprint": bp, "slug": slug},
-                timeout_ms=240000,
+                timeout_ms=120000,
+            )["value"]
+
+            placed_records: list[dict[str, Any]] = []
+            wire_total = 0
+            label_total = 0
+            comps = bp.get("components", [])
+            batch_size = 4
+            for idx in range(0, len(comps), batch_size):
+                chunk = comps[idx : idx + batch_size]
+                batch_res = cli.invoke(
+                    sid,
+                    _SYNTH_SCH_BATCH_JS,
+                    args_obj={"components": chunk},
+                    timeout_ms=180000,
+                )["value"]
+                placed_records.extend(batch_res.get("placedRecords", []))
+                wire_total += int(batch_res.get("wireCountCreated", 0))
+                label_total += int(batch_res.get("labelCountCreated", 0))
+
+            sch_res = {
+                **sch_init,
+                "placedCount": len(placed_records),
+                "wireCountCreated": wire_total,
+                "labelCountCreated": label_total,
+                "placedRecords": placed_records,
+            }
+            sch_exp = cli.invoke(
+                sid,
+                _SYNTH_SCH_EXPORT_JS,
+                args_obj={"slug": slug},
+                timeout_ms=120000,
             )["value"]
 
             artifacts: dict[str, Any] = {}
-            artifacts["schematic_png"] = _save_b64_artifact(sch_res.pop("schPng", None), output_dir / "schematic.png")
-            artifacts["bom_csv"] = _save_b64_artifact(sch_res.pop("bom", None), output_dir / "bom.csv")
-            artifacts["netlist"] = _save_b64_artifact(sch_res.pop("netlist", None), output_dir / "netlist.net")
+            artifacts["schematic_png"] = _save_b64_artifact(sch_exp.pop("schPng", None), output_dir / "schematic.png")
+            artifacts["bom_csv"] = _save_b64_artifact(sch_exp.pop("bom", None), output_dir / "bom.csv")
+            artifacts["netlist"] = _save_b64_artifact(sch_exp.pop("netlist", None), output_dir / "netlist.net")
             sch_drc_path = output_dir / "sch_drc.json"
-            sch_drc_val = sch_res.pop("schDrc", None)
+            sch_drc_val = sch_exp.pop("schDrc", None)
             sch_drc_path.write_text(json.dumps(sch_drc_val, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             artifacts["sch_drc"] = {
                 "status": "EXPORTED",
@@ -521,12 +610,21 @@ def build_from_blueprint(
                 },
                 timeout_ms=240000,
             )["value"]
+            pcb_exp = cli.invoke(
+                sid,
+                _SYNTH_PCB_EXPORT_JS,
+                args_obj={
+                    "pcbUuid": sch_res.get("pcbUuid"),
+                    "slug": slug,
+                },
+                timeout_ms=120000,
+            )["value"]
 
-            artifacts["pcb_png"] = _save_b64_artifact(pcb_res.pop("pcbPng", None), output_dir / "pcb_preview.png")
-            artifacts["gerber_zip"] = _save_b64_artifact(pcb_res.pop("gerber", None), output_dir / "gerber.zip")
-            artifacts["cpl_csv"] = _save_b64_artifact(pcb_res.pop("cpl", None), output_dir / "cpl.csv")
+            artifacts["pcb_png"] = _save_b64_artifact(pcb_exp.pop("pcbPng", None), output_dir / "pcb_preview.png")
+            artifacts["gerber_zip"] = _save_b64_artifact(pcb_exp.pop("gerber", None), output_dir / "gerber.zip")
+            artifacts["cpl_csv"] = _save_b64_artifact(pcb_exp.pop("cpl", None), output_dir / "cpl.csv")
             pcb_drc_path = output_dir / "pcb_drc.json"
-            pcb_drc_val = pcb_res.pop("pcbDrc", None)
+            pcb_drc_val = pcb_exp.pop("pcbDrc", None)
             pcb_drc_path.write_text(json.dumps(pcb_drc_val, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             artifacts["pcb_drc"] = {"status": "EXPORTED", "path": str(pcb_drc_path)}
 

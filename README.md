@@ -13,8 +13,11 @@
 ```text
 CircuitForge-AI/
 ├── core/
-│   ├── rules_engine.py       # 确定性硬件检查引擎（GPIO / I²C / 电源电流与热耗散 / BOM 约束）
-│   └── lock_manager.py       # 统一任务队列、原子工程级互斥锁、SHA-256 基准快照与失败自动回滚
+│   ├── rules_engine.py       # 确定性硬件检查引擎（GPIO / I²C / SPI / 电源隔离与热耗散 / BOM / 机械 Z 轴）
+│   ├── lock_manager.py       # 统一任务队列、原子工程级互斥锁、SHA-256 基准快照与失败自动回滚
+│   ├── eda_builder.py        # 声明式原理图 + PCB 综合引擎（立创真实料号、分批放置、分类布线、铺铜、DRC 与制造导出）
+│   ├── eco_engine.py         # 约束锁定 ECO 降本改版与不安全改版自动回滚引擎
+│   └── mech_3d_checker.py    # 1:1 3D 包络干涉审计器 + CATIA .obj 导出 + 离线 HTML5 3D 预览器
 ├── adapters/
 │   ├── lceda_cli.py          # 嘉立创 EDA 专业版官方 CLI & MCP stdio 协议适配层
 │   └── model_adapter.py      # 统一多模型适配器（本地 Codex / 文件交接 / 零成本付费 API 守卫）
@@ -81,15 +84,20 @@ python scripts\run_eda_acceptance.py
 
 ---
 
-## 3 个可运行测试案例与预期结果
+## 3 个可运行测试案例与实测结果（嘉立创免费打板 ≤100×100 mm 两层板）
 
-| 案例目录 | 场景说明 | 运行命令 | 预期与实测结果 |
+| 案例目录 | 实用场景与硬件方案 | 实测板框 / 器件 / 成本 | EDA 实测布线与 DRC 证据 |
 | --- | --- | --- | --- |
-| `examples/01_basic_555_breather` | 基础电路（呼应官方报名前练习）：锂电池供电 Type-C 充电 555 呼吸灯板 | `python examples\run_examples.py` | `status: PASS`，`error_count: 0`，BOM 合计 `¥2.56`（≤ ¥12.00），VBUS 400mA/500mA、VBAT 30mA/300mA |
-| `examples/02_esp32_sensor_board` | ESP32-S3 多传感器采集板（BME280/SHT40/OLED + Wi-Fi TX 550mA 峰值） | `python examples\run_examples.py` | `status: PASS`，`error_count: 0`，I²C 3 器件无地址碰撞且带 4.7k 上拉，3V3_MAIN 峰值 697.2mA/1500mA，BOM `¥39.01`（≤ ¥55.00） |
-| `examples/03_cost_down_revision` | 降本改版案例：保留锁定电气/封装约束，对比 r1(¥48.90) 降本至 ≤ ¥28.00 | `python examples\run_examples.py` | `status: PASS`，`error_count: 0`，BOM 降至 `¥19.67`，3V3_MAIN 保留 1.5A Buck（峰值 382.6mA），零 0201 封装违规 |
+| `examples/01_basic_555_breather` | **Type-C 锂电充电 555 呼吸夜灯板**（TP4056 255mA + 侧边电源拨动开关 + NE555 + S8050 + 蓝色呼吸灯） | `50×35 mm` / 22 颗立创真实器件 / BOM `¥2.56` | 20 mil 电源线 + 底层全铺 GND 铜皮，**`PCB DRC = 0`**（[`schematic.png`](./examples/01_basic_555_breather/eda_output/schematic.png) / [`pcb_preview.png`](./examples/01_basic_555_breather/eda_output/pcb_preview.png) / [`gerber.zip`](./examples/01_basic_555_breather/eda_output/gerber.zip)） |
+| `examples/02_esp32_sensor_board` | **ESP32-S3 多传感器采集板基线版 (`r1`)**（BME280 / SHT40 / OLED + Wi-Fi TX 550mA 峰值） | BOM `¥39.01`（≤ ¥55.00），3V3 峰值 `697.2mA / 1500mA` | 规则门禁 `PASS`（0 errors），作为 Case 03 ECO 降本改版基线 |
+| `examples/03_cost_down_revision` | **ESP32-C3 桌面温湿度气压监测仪 (`r2` 降本实用成品)**（ESP32-C3-MINI-1 原生 USB 省去 CH340 + AP63203 2A Buck + AHT20 `0x38` + BMP280 `0x76` + OLED `0x3C`） | `55×38 mm` / 29 颗立创真实器件 / BOM `¥19.67`（对比 `r1` **直降 `-49.6%`**） | 20/16 mil 电源总线 + USB 差分对 + 9.0 mm 顶部天线净空 + 底层 GND 铺铜，**`PCB DRC = 0`**（[`schematic.png`](./examples/03_cost_down_revision/eda_output/schematic.png) / [`pcb_preview.png`](./examples/03_cost_down_revision/eda_output/pcb_preview.png) / [`eco_report.md`](./examples/03_cost_down_revision/eco_report.md)） |
 
-同时，`tests/test_rules_engine.py` 包含负向故障注入用例，可确定性拦截 `GPIO-001/002/003`、`I2C-001/002`、`PWR-001/003`、`BOM-001/002/003` 等 10 类电气与 BOM 违规。
+### 约束锁定 ECO 降本与自动回滚实测
+运行 `python scripts\run_eco_demo.py` 可一键复现：
+- **合法降本 (`r1 → r2`)**：`COMMITTED`，BOM 由 `¥39.01` 降至 `¥19.67`（**`-¥19.34 / -49.6%`**），保留高效率 Buck 与 `≥0402` 可制造封装；
+- **不安全降本 (`r2 → r3-unsafe-ldo-0201`)**：尝试退化为过热 LDO 并塞入 `0201` 器件，被确定性门禁拦截（`['PWR-001', 'BOM-003']`）并 **`BLOCKED_AND_ROLLED_BACK`**，回滚前后 `SHA-256` 校验 100% 一致。
+
+同时，`tests/test_rules_engine.py`、`tests/test_eco_engine.py`、`tests/test_lock_and_recovery.py`、`tests/test_model_adapter.py` 共 **10 项单元测试全部通过 (`10/10 OK`)**。
 
 ---
 
@@ -112,6 +120,6 @@ python scripts\run_eda_acceptance.py
 
 ## 现有限制与后续计划
 1. 当前应用层互斥锁尚未封装为强制统一的 MCP 代理网关，多客户端直连 stdio 时依赖操作规范避免并发写。
-2. 已上线声明式原理图 + PCB 自动综合引擎（[`core/eda_builder.py`](./core/eda_builder.py) + [`scripts/build_case.py`](./scripts/build_case.py)），支持确定性规则拦截、立创真实料号放置、引脚自动引出、原理图转 PCB、圆角板框绘制、机械分区排布，以及 PNG / BOM / Protel2 网表 / Gerber ZIP / CPL 坐标 / 原理图与 PCB DRC 全套导出；自动布线与铜皮优化将在下一阶段深化。
-3. **外部实物硬件验证样本**：[`validation/pocket_synesthesia_v27/`](./validation/pocket_synesthesia_v27/) 收录了使用本工具对独立外部项目 *Pocket Synesthesia V2.7*（38 颗器件、88×58 mm 载板）执行的规则审计与首版原理图/PCB 综合实测（严格声明：该外部项目仅作真实工程验证样本，不冒充赛事新立项作品）。
+2. 已上线声明式原理图 + PCB 自动综合引擎（[`core/eda_builder.py`](./core/eda_builder.py) + [`scripts/build_case.py`](./scripts/build_case.py)），支持确定性规则拦截、立创真实料号并行拉取、分批防超时放置、边缘自适应引脚引出、原理图转 PCB、圆角板框绘制、机械分区排布、分类线宽/差分对自动布线、天线净空底层铺铜，以及 PNG / BOM / Protel2 网表 / Gerber ZIP / CPL 坐标 / 原理图与 PCB DRC 全套导出（Case 01 与 Case 03 均已实测达到 **`PCB DRC = 0`**）。
+3. **外部实物硬件验证样本（与冲奖案例严格物理隔离）**：[`validation/pocket_synesthesia_v29/`](./validation/pocket_synesthesia_v29/) 与 [`validation/pocket_synesthesia_v27/`](./validation/pocket_synesthesia_v27/) 收录了使用本工具对独立外部项目 *Pocket Synesthesia*（含 V2.9 `70×99.5 mm` 免费打板实测版，34 颗器件、19 实体 3D 零干涉、406 走线 + 15.5 mm 顶部天线/ToF 净空铺铜、`PCB DRC = 0`）执行的工程验证记录（严格声明：该外部项目仅作工具实战验证样本，不冒充赛事新立项作品）。
 4. 演示视频录制与多厂商模型兼容性对比矩阵将于后续迭代补齐并持续推送。

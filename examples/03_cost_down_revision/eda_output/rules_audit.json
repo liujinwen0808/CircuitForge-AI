@@ -1,0 +1,20 @@
+{
+  "design_name": "03_cost_down_revision",
+  "revision": "r2_cost_down",
+  "passed": true,
+  "status": "PASS",
+  "summary": {
+    "error_count": 0,
+    "warning_count": 0,
+    "total_bom_cost_cny": 19.67,
+    "power_rails": [
+      {
+        "name": "3V3_MAIN",
+        "voltage_v": 3.3,
+        "peak_ma": 382.6,
+        "max_ma": 1500.0
+      }
+    ]
+  },
+  "findings": []
+}

@@ -8,8 +8,14 @@
     "corner_radius": 2.5
   },
   "auto_route": {
-    "optimization": 1,
-    "max_wait_sec": 90
+    "optimization": 2,
+    "max_wait_sec": 90,
+    "engineConfig": {
+      "rules": {"width": 10, "clearance": 7, "edge": 14},
+      "classes": [
+        {"name": "POWER", "nets": ["VBUS_5V", "VBAT", "VDD_SW"], "widths": [20, 16, 12], "neck": 8, "priority": 10}
+      ]
+    }
   },
   "gnd_pour": {
     "enabled": true,
@@ -19,9 +25,9 @@
     "keepout_top_mm": 0.0
   },
   "section_titles": [
-    {"x": 60, "y": 730, "text": "1. USB TYPE-C 5V INPUT & CC1/CC2 5.1k PULL-DOWNS"},
-    {"x": 380, "y": 730, "text": "2. TP4056 LI-ION CHARGER (255mA SAFE) + BATTERY + SWITCH"},
-    {"x": 760, "y": 730, "text": "3. NE555 SYMMETRICAL BREATHING OSCILLATOR + S8050 DRIVER"}
+    {"x": 55, "y": 730, "text": "1. USB TYPE-C 5V & CC1/CC2"},
+    {"x": 390, "y": 730, "text": "2. TP4056 CHARGER (255mA) & SW"},
+    {"x": 775, "y": 730, "text": "3. NE555 BREATHING LED DRIVER"}
   ],
   "components": [
     {
@@ -167,12 +173,12 @@
     {
       "ref": "SW1",
       "lcsc": "C128955",
-      "x": 510,
-      "y": 170,
+      "x": 260,
+      "y": 195,
       "stub_len": 20,
       "pin_nets": {"2": "VBAT", "3": "VDD_SW", "4": "GND", "5": "GND", "6": "GND", "7": "GND"},
-      "pcb_xy_mm": [24.0, 5.5],
-      "pcb_rot": 0
+      "pcb_xy_mm": [24.0, 4.5],
+      "pcb_rot": 90
     },
 
     {

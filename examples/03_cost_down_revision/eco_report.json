@@ -1,0 +1,123 @@
+{
+  "scenario_1_valid_cost_down": {
+    "timestamp": "2026-12-08T14:56:19.614349+00:00",
+    "project_id": "esp32-envnode-eco-demo",
+    "baseline_revision": "r1_clean",
+    "candidate_revision": "r2_cost_down",
+    "baseline_status": "PASS",
+    "candidate_status": "PASS",
+    "bom_diff": {
+      "baseline_cost_cny": 39.01,
+      "candidate_cost_cny": 19.67,
+      "cost_delta_cny": -19.34,
+      "cost_delta_pct": -49.6,
+      "added": [
+        {
+          "refdes": "C1-C8",
+          "part": "CAP-0402",
+          "unit_cost_cny": 0.05
+        },
+        {
+          "refdes": "R1-R6",
+          "part": "RES-0402",
+          "unit_cost_cny": 0.02
+        }
+      ],
+      "removed": [
+        {
+          "refdes": "C1-C10",
+          "part": "CAP-0402-100nF-10uF",
+          "unit_cost_cny": 0.05
+        },
+        {
+          "refdes": "R1-R8",
+          "part": "RES-0402",
+          "unit_cost_cny": 0.02
+        }
+      ],
+      "changed": [
+        {
+          "refdes": "U1",
+          "from_part": "ESP32-S3-WROOM-1-N8R2",
+          "to_part": "ESP32-C3-MINI-1-N4",
+          "from_cost": 18.5,
+          "to_cost": 10.5
+        },
+        {
+          "refdes": "U2",
+          "from_part": "BME280",
+          "to_part": "AHT20",
+          "from_cost": 11.2,
+          "to_cost": 3.2
+        },
+        {
+          "refdes": "U3",
+          "from_part": "SHT40-AD1B",
+          "to_part": "BMP280",
+          "from_cost": 7.8,
+          "to_cost": 4.6
+        }
+      ],
+      "unchanged_count": 1
+    },
+    "candidate_findings": [],
+    "decision": "COMMITTED",
+    "task_id": "TASK-EE9CFACED3",
+    "post_sha256": "39cf3206dc0a9fae91fd4fa91d2394d3184b318bb2625019502a4e8ef7440767"
+  },
+  "scenario_2_unsafe_rollback": {
+    "timestamp": "2026-12-08T14:56:19.641717+00:00",
+    "project_id": "esp32-envnode-eco-demo",
+    "baseline_revision": "r2_cost_down",
+    "candidate_revision": "r3-unsafe-ldo-0201",
+    "baseline_status": "PASS",
+    "candidate_status": "FAIL",
+    "bom_diff": {
+      "baseline_cost_cny": 19.67,
+      "candidate_cost_cny": 19.68,
+      "cost_delta_cny": 0.01,
+      "cost_delta_pct": 0.1,
+      "added": [
+        {
+          "refdes": "R_TINY",
+          "part": "0201 10k 1%",
+          "unit_cost_cny": 0.01
+        }
+      ],
+      "removed": [],
+      "changed": [],
+      "unchanged_count": 6
+    },
+    "candidate_findings": [
+      {
+        "rule_id": "PWR-001",
+        "category": "power",
+        "severity": "ERROR",
+        "message": "Power rail '3V3_MAIN' peak load 552.6mA exceeds regulator max 500.0mA (typical=96.6mA).",
+        "refs": [
+          "3V3_MAIN"
+        ],
+        "suggestion": "Select a higher-current regulator or split heavy loads onto a dedicated rail."
+      },
+      {
+        "rule_id": "BOM-003",
+        "category": "bom",
+        "severity": "ERROR",
+        "message": "Component R_TINY (0201 10k 1%) uses package 0201, smaller than allowed minimum 0402.",
+        "refs": [
+          "R_TINY",
+          "0201 10k 1%"
+        ],
+        "suggestion": "Change footprint to 0402 or larger for hand/low-cost assembly."
+      }
+    ],
+    "decision": "BLOCKED_AND_ROLLED_BACK",
+    "block_reason": "ECO blocked by deterministic rules gate: ['PWR-001', 'BOM-003']"
+  },
+  "rollback_verification": {
+    "pre_sha256": "27a3f50adc1f8962dd1a9b49498b4e9977ef588e79876631489059526c86daa4",
+    "post_sha256": "27a3f50adc1f8962dd1a9b49498b4e9977ef588e79876631489059526c86daa4",
+    "sha256_preserved": true,
+    "active_revision_after_rollback": "r2_cost_down"
+  }
+}
