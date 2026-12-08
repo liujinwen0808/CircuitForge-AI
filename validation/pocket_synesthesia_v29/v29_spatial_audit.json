@@ -1,0 +1,47 @@
+{
+  "v29_104x70": {
+    "pcb_mm": [
+      70.0,
+      104.0
+    ],
+    "module_count": 19,
+    "collision_count": 0,
+    "collisions": [],
+    "internal_z_span_mm": 29.6,
+    "min_outer_thickness_with_3mm_walls_mm": 32.6,
+    "fit_76x110x32_issues": [
+      {
+        "axis": "Z",
+        "occupied_mm": 29.6,
+        "inner_cavity_mm": 29.0,
+        "overflow_mm": 0.6
+      }
+    ],
+    "fit_76x110x35_issues": [],
+    "outputs": {
+      "obj": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v29\\eda_output\\v29_3d_assembly.obj",
+      "mtl": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v29\\eda_output\\v29_3d_assembly.mtl",
+      "html_viewer": "E:\\GMN\\CircuitForge-AI\\validation\\pocket_synesthesia_v29\\eda_output\\v29_assembly_3d_viewer.html"
+    }
+  },
+  "v29_100x70_free_jlcpcb": {
+    "pcb_mm": [
+      70.0,
+      100.0
+    ],
+    "module_count": 19,
+    "collision_count": 0,
+    "collisions": [],
+    "internal_z_span_mm": 29.6,
+    "min_outer_thickness_with_3mm_walls_mm": 32.6,
+    "fit_76x110x32_issues": [
+      {
+        "axis": "Z",
+        "occupied_mm": 29.6,
+        "inner_cavity_mm": 29.0,
+        "overflow_mm": 0.6
+      }
+    ],
+    "fit_76x110x35_issues": []
+  }
+}

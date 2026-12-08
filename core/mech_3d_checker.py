@@ -161,7 +161,12 @@ def export_interactive_html(
 ) -> Path:
     """Export standalone zero-CDN interactive 3D HTML viewer (drag to rotate, scroll to zoom)."""
     colliding_ids = sorted({cid for c in collisions for cid in c["pair"]})
+    phys_boxes = [b for b in boxes if b.layer_zone != "shell"] or boxes
+    cx_center = (min(b.bounds[0] for b in phys_boxes) + max(b.bounds[1] for b in phys_boxes)) / 2.0
+    cy_center = (min(b.bounds[2] for b in phys_boxes) + max(b.bounds[3] for b in phys_boxes)) / 2.0
+    cz_center = (min(b.bounds[4] for b in phys_boxes) + max(b.bounds[5] for b in phys_boxes)) / 2.0
     data_payload = {
+        "center": [round(cx_center, 2), round(cy_center, 2), round(cz_center, 2)],
         "boxes": [
             {
                 **asdict(b),
@@ -276,8 +281,7 @@ function layerZOffset(zone) {{
 }}
 
 function project(x, y, z) {{
-  // Center around PCB middle (44, 29, 0)
-  let px = x - 44, py = y - 29, pz = z;
+  let px = x - DATA.center[0], py = y - DATA.center[1], pz = z - DATA.center[2];
   const cy = Math.cos(yaw), sy = Math.sin(yaw);
   let x1 = px * cy - py * sy;
   let y1 = px * sy + py * cy;

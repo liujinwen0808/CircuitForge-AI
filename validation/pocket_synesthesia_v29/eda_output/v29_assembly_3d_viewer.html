@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Pocket Synesthesia V2.9 — 三层纵向掌机 3D 空间校核 (70×104mm)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  body { background: #0f172a; color: #e2e8f0; display: flex; height: 100vh; overflow: hidden; }
+  #viewport { flex: 1; position: relative; cursor: grab; }
+  #viewport:active { cursor: grabbing; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #sidebar { width: 390px; background: #1e293b; border-left: 1px solid #334155; padding: 16px; overflow-y: auto; }
+  h1 { font-size: 16px; margin-bottom: 6px; color: #38bdf8; }
+  .sub { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  button { background: #334155; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  button:hover { background: #475569; }
+  button.active { background: #0284c7; border-color: #38bdf8; }
+  .section-title { font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #cbd5e1; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+  .collision-card { background: #450a0a; border: 1px solid #ef4444; border-radius: 6px; padding: 8px; margin-bottom: 6px; font-size: 12px; color: #fecaca; }
+  .ok-card { background: #052e16; border: 1px solid #22c55e; border-radius: 6px; padding: 8px; font-size: 12px; color: #bbf7d0; }
+  .item { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 5px; font-size: 12px; margin-bottom: 3px; background: #0f172a; }
+  .item.colliding { border: 1px solid #ef4444; background: #2d1215; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+  .meta { color: #94a3b8; font-size: 11px; }
+  .hud { position: absolute; left: 14px; bottom: 14px; background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 12px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <canvas id="c"></canvas>
+  <div class="hud">左键拖动旋转 · 滚轮缩放 · 红色线框闪烁 = 3D 实体干涉 · 单位: mm</div>
+</div>
+<div id="sidebar">
+  <h1>Pocket Synesthesia V2.9 — 三层纵向掌机 3D 空间校核 (70×104mm)</h1>
+  <div class="sub">包含您已购与待购的全部实物模块真实三维尺寸包络（支持按层显隐与爆炸视图检查）</div>
+  <div class="controls">
+    <button onclick="setView(-0.6, 0.55)">等轴测</button>
+    <button onclick="setView(0, 1.56)">顶视图(XY)</button>
+    <button onclick="setView(0, 0.02)">正视图(XZ)</button>
+    <button onclick="setView(1.57, 0.02)">侧视图(YZ)</button>
+    <button id="btnExplode" onclick="toggleExplode()">爆炸视图: 关</button>
+    <button id="btnFront" class="active" onclick="toggleLayer('front_panel', this)">前面板(屏/灯/键)</button>
+    <button id="btnShell" onclick="toggleLayer('shell', this)">外壳包络</button>
+  </div>
+  <div class="section-title">3D 自动干涉检测结果 (<span id="colCount">0</span>)</div>
+  <div id="collisions"></div>
+  <div class="section-title">全部实物器件清单 (单位: mm)</div>
+  <div id="list"></div>
+</div>
+<script>
+const DATA = {"center": [35.0, 52.0, -8.2], "boxes": [{"id": "MAIN_PCB", "name": "主PCB 70×104×1.6mm", "status": "carrier", "layer_zone": "carrier_pcb", "x_mm": 35.0, "y_mm": 52.0, "z_min_mm": 0.0, "lx_mm": 70.0, "ly_mm": 104.0, "lz_mm": 1.6, "color": "#15803d", "dims_verified": true, "note": "", "bounds": [0.0, 70.0, 0.0, 104.0, 0.0, 1.6], "colliding": false}, {"id": "DL1B_TOF", "name": "DL1B 近距离测距 (27×11.5mm)", "status": "purchased", "layer_zone": "front_panel", "x_mm": 15.5, "y_mm": 98.0, "z_min_mm": 2.2, "lx_mm": 27.0, "ly_mm": 11.5, "lz_mm": 3.0, "color": "#2563eb", "dims_verified": true, "note": "", "bounds": [2.0, 29.0, 92.25, 103.75, 2.2, 5.2], "colliding": false}, {"id": "TOF_SENSE", "name": "Nooploop TOF-Sense (35.5×13mm)", "status": "purchased", "layer_zone": "front_panel", "x_mm": 50.5, "y_mm": 97.2, "z_min_mm": 2.2, "lx_mm": 35.5, "ly_mm": 13.0, "lz_mm": 4.0, "color": "#0284c7", "dims_verified": true, "note": "", "bounds": [32.75, 68.25, 90.7, 103.7, 2.2, 6.2], "colliding": false}, {"id": "ST7789_LCD", "name": "ST7789 2.0寸 IPS 彩屏 (62×37mm)", "status": "pending_order", "layer_zone": "front_panel", "x_mm": 35.0, "y_mm": 70.0, "z_min_mm": 2.6, "lx_mm": 62.0, "ly_mm": 37.0, "lz_mm": 2.5, "color": "#38bdf8", "dims_verified": true, "note": "", "bounds": [4.0, 66.0, 51.5, 88.5, 2.6, 5.1], "colliding": false}, {"id": "RGB_STRIP", "name": "20灯 RGB 灯条含接口 (67×8.1mm)", "status": "purchased", "layer_zone": "front_panel", "x_mm": 35.0, "y_mm": 46.0, "z_min_mm": 2.6, "lx_mm": 67.0, "ly_mm": 8.1, "lz_mm": 3.3, "color": "#eab308", "dims_verified": true, "note": "", "bounds": [1.5, 68.5, 41.95, 50.05, 2.6, 5.9], "colliding": false}, {"id": "KEY7_MOD", "name": "七键导航模块 (41×25mm)", "status": "pending_order", "layer_zone": "front_panel", "x_mm": 35.0, "y_mm": 27.5, "z_min_mm": 2.6, "lx_mm": 41.0, "ly_mm": 25.0, "lz_mm": 4.0, "color": "#22c55e", "dims_verified": true, "note": "", "bounds": [14.5, 55.5, 15.0, 40.0, 2.6, 6.6], "colliding": false}, {"id": "ESP32_S3", "name": "ESP32-S3 N16R8 开发板 (28×64×5mm, 顶部天线)", "status": "purchased", "layer_zone": "carrier_top", "x_mm": 16.0, "y_mm": 70.0, "z_min_mm": -6.5, "lx_mm": 28.0, "ly_mm": 64.0, "lz_mm": 5.0, "color": "#10b981", "dims_verified": true, "note": "", "bounds": [2.0, 30.0, 38.0, 102.0, -6.5, -1.5], "colliding": false}, {"id": "INMP441", "name": "INMP441 麦克风 (10×10mm, 远离功放/电源)", "status": "purchased", "layer_zone": "carrier_top", "x_mm": 62.0, "y_mm": 85.0, "z_min_mm": -3.0, "lx_mm": 10.0, "ly_mm": 10.0, "lz_mm": 2.5, "color": "#14b8a6", "dims_verified": true, "note": "", "bounds": [57.0, 67.0, 80.0, 90.0, -3.0, -0.5], "colliding": false}, {"id": "MICRO_TF", "name": "TF 读卡模块 (21×18mm, 朝右壳边)", "status": "pending_order", "layer_zone": "carrier_top", "x_mm": 58.0, "y_mm": 68.0, "z_min_mm": -3.5, "lx_mm": 21.0, "ly_mm": 18.0, "lz_mm": 3.0, "color": "#64748b", "dims_verified": true, "note": "", "bounds": [47.5, 68.5, 59.0, 77.0, -3.5, -0.5], "colliding": false}, {"id": "GY_6500", "name": "GY-6500 IMU (15.5×26mm, 居中避开马达)", "status": "purchased", "layer_zone": "carrier_top", "x_mm": 39.0, "y_mm": 65.0, "z_min_mm": -4.5, "lx_mm": 15.5, "ly_mm": 26.0, "lz_mm": 4.0, "color": "#ef4444", "dims_verified": true, "note": "", "bounds": [31.25, 46.75, 52.0, 78.0, -4.5, -0.5], "colliding": false}, {"id": "MCP23017", "name": "MCP23017 HW-839 (26.5×21.8mm)", "status": "purchased", "layer_zone": "carrier_top", "x_mm": 47.0, "y_mm": 38.0, "z_min_mm": -2.5, "lx_mm": 26.5, "ly_mm": 21.8, "lz_mm": 2.0, "color": "#06b6d4", "dims_verified": true, "note": "", "bounds": [33.75, 60.25, 27.1, 48.9, -2.5, -0.5], "colliding": false}, {"id": "DRV2605L", "name": "DRV2605L 触觉驱动 (18×15.5mm)", "status": "purchased", "layer_zone": "carrier_top", "x_mm": 12.0, "y_mm": 18.0, "z_min_mm": -3.5, "lx_mm": 18.0, "ly_mm": 15.5, "lz_mm": 3.0, "color": "#8b5cf6", "dims_verified": true, "note": "", "bounds": [3.0, 21.0, 10.25, 25.75, -3.5, -0.5], "colliding": false}, {"id": "LRA_MOTOR", "name": "LRA 线性马达 (15×8mm, 握持区贴壳)", "status": "purchased", "layer_zone": "carrier_top", "x_mm": 12.0, "y_mm": 5.5, "z_min_mm": -3.5, "lx_mm": 15.0, "ly_mm": 8.0, "lz_mm": 3.0, "color": "#a855f7", "dims_verified": true, "note": "", "bounds": [4.5, 19.5, 1.5, 9.5, -3.5, -0.5], "colliding": false}, {"id": "MAX98357A", "name": "MAX98357A I2S功放 (19×18mm)", "status": "pending_order", "layer_zone": "carrier_top", "x_mm": 57.0, "y_mm": 12.0, "z_min_mm": -3.5, "lx_mm": 19.0, "ly_mm": 18.0, "lz_mm": 3.0, "color": "#ec4899", "dims_verified": true, "note": "", "bounds": [47.5, 66.5, 3.0, 21.0, -3.5, -0.5], "colliding": false}, {"id": "INSULATION", "name": "绝缘隔离层 (1.0mm 防电池顶刺)", "status": "carrier", "layer_zone": "under_mcu", "x_mm": 35.0, "y_mm": 52.0, "z_min_mm": -8.0, "lx_mm": 68.0, "ly_mm": 88.0, "lz_mm": 1.0, "color": "#ca8a04", "dims_verified": true, "note": "", "bounds": [1.0, 69.0, 8.0, 96.0, -8.0, -7.0], "colliding": false}, {"id": "BAT_124065", "name": "4000mAh 124065 电池 (43×70×15mm, 顶部避让天线)", "status": "purchased", "layer_zone": "carrier_bottom", "x_mm": 24.5, "y_mm": 51.0, "z_min_mm": -23.0, "lx_mm": 43.0, "ly_mm": 70.0, "lz_mm": 15.0, "color": "#f59e0b", "dims_verified": true, "note": "", "bounds": [3.0, 46.0, 16.0, 86.0, -23.0, -8.0], "colliding": false}, {"id": "CHG_BOOST", "name": "独立充电升压预留区 (16×35×5mm, 尺寸待定)", "status": "purchased", "layer_zone": "carrier_bottom", "x_mm": 59.0, "y_mm": 68.0, "z_min_mm": -14.0, "lx_mm": 16.0, "ly_mm": 35.0, "lz_mm": 5.0, "color": "#d97706", "dims_verified": false, "note": "", "bounds": [51.0, 67.0, 50.5, 85.5, -14.0, -9.0], "colliding": false}, {"id": "MINI360", "name": "Mini360 3.3V降压模块 (11×17×4mm)", "status": "purchased", "layer_zone": "carrier_bottom", "x_mm": 59.0, "y_mm": 38.0, "z_min_mm": -13.0, "lx_mm": 11.0, "ly_mm": 17.0, "lz_mm": 4.0, "color": "#b45309", "dims_verified": true, "note": "", "bounds": [53.5, 64.5, 29.5, 46.5, -13.0, -9.0], "colliding": false}, {"id": "SPK_1410", "name": "1410 扬声器及声道 (14×10×4.7mm)", "status": "pending_order", "layer_zone": "carrier_bottom", "x_mm": 59.0, "y_mm": 15.0, "z_min_mm": -14.0, "lx_mm": 14.0, "ly_mm": 10.0, "lz_mm": 4.7, "color": "#db2777", "dims_verified": true, "note": "", "bounds": [52.0, 66.0, 10.0, 20.0, -14.0, -9.3], "colliding": false}, {"id": "SHELL_REF", "name": "候选外壳参考 76×110×32mm", "status": "enclosure", "layer_zone": "shell", "x_mm": 35.0, "y_mm": 52.0, "z_min_mm": -24.5, "lx_mm": 76.0, "ly_mm": 110.0, "lz_mm": 32.0, "color": "#94a3b8", "dims_verified": true, "note": "", "bounds": [-3.0, 73.0, -3.0, 107.0, -24.5, 7.5], "colliding": false}], "collisions": []};
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+let yaw = -0.62, pitch = 0.52, zoom = 5.4, explode = false;
+const visibleLayers = {
+  front_panel: true, carrier_top: true, under_mcu: true,
+  carrier_pcb: true, carrier_bottom: true, shell: false
+};
+
+function resize() {
+  canvas.width = canvas.clientWidth * devicePixelRatio;
+  canvas.height = canvas.clientHeight * devicePixelRatio;
+  draw();
+}
+window.addEventListener('resize', resize);
+
+let dragging = false, lx = 0, ly = 0;
+canvas.addEventListener('mousedown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lx) * 0.008;
+  pitch = Math.max(-1.55, Math.min(1.55, pitch + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+  draw();
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.max(1.8, Math.min(18, zoom * (e.deltaY > 0 ? 0.9 : 1.1)));
+  draw();
+}, { passive: false });
+
+function setView(y, p) { yaw = y; pitch = p; draw(); }
+function toggleExplode() {
+  explode = !explode;
+  document.getElementById('btnExplode').textContent = '爆炸视图: ' + (explode ? '开' : '关');
+  document.getElementById('btnExplode').classList.toggle('active', explode);
+  draw();
+}
+function toggleLayer(layer, btn) {
+  visibleLayers[layer] = !visibleLayers[layer];
+  btn.classList.toggle('active', visibleLayers[layer]);
+  draw();
+}
+
+function layerZOffset(zone) {
+  if (!explode) return 0;
+  return { front_panel: 28, carrier_top: 10, under_mcu: 4, carrier_pcb: 0, carrier_bottom: -22, shell: 0 }[zone] || 0;
+}
+
+function project(x, y, z) {
+  let px = x - DATA.center[0], py = y - DATA.center[1], pz = z - DATA.center[2];
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  let x1 = px * cy - py * sy;
+  let y1 = px * sy + py * cy;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  let y2 = y1 * sp + pz * cp;
+  let z2 = y1 * cp - pz * sp;
+  const cx = canvas.width / 2, cyScr = canvas.height / 2;
+  const scale = zoom * devicePixelRatio;
+  return { sx: cx + x1 * scale, sy: cyScr - y2 * scale, depth: z2 };
+}
+
+const FACES = [
+  [0,1,2,3], [4,5,6,7], [0,1,5,4], [2,3,7,6], [1,2,6,5], [3,0,4,7]
+];
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const polys = [];
+  const labels = [];
+
+  for (const b of DATA.boxes) {
+    if (!visibleLayers[b.layer_zone]) continue;
+    const dz = layerZOffset(b.layer_zone);
+    const [x0, x1, y0, y1, z0r, z1r] = b.bounds;
+    const z0 = z0r + dz, z1 = z1r + dz;
+    const pts = [
+      project(x0, y0, z0), project(x1, y0, z0), project(x1, y1, z0), project(x0, y1, z0),
+      project(x0, y0, z1), project(x1, y0, z1), project(x1, y1, z1), project(x0, y1, z1),
+    ];
+    for (const f of FACES) {
+      const depth = (pts[f[0]].depth + pts[f[1]].depth + pts[f[2]].depth + pts[f[3]].depth) / 4;
+      polys.push({ pts: f.map(i => pts[i]), depth, box: b });
+    }
+    const topCenter = project((x0+x1)/2, (y0+y1)/2, z1 + 0.5);
+    labels.push({ x: topCenter.sx, y: topCenter.sy, depth: topCenter.depth, box: b });
+  }
+
+  polys.sort((a, b) => a.depth - b.depth);
+  for (const p of polys) {
+    ctx.beginPath();
+    ctx.moveTo(p.pts[0].sx, p.pts[0].sy);
+    for (let i = 1; i < 4; i++) ctx.lineTo(p.pts[i].sx, p.pts[i].sy);
+    ctx.closePath();
+    const isShell = p.box.layer_zone === 'shell';
+    ctx.globalAlpha = isShell ? 0.12 : (p.box.layer_zone === 'front_panel' ? 0.65 : 0.88);
+    ctx.fillStyle = p.box.color;
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+    ctx.lineWidth = p.box.colliding ? 2.2 * devicePixelRatio : 1.0 * devicePixelRatio;
+    ctx.strokeStyle = p.box.colliding ? '#ff2d55' : (isShell ? '#64748b' : '#0f172a');
+    ctx.stroke();
+  }
+
+  ctx.font = `${11 * devicePixelRatio}px "Segoe UI", "Microsoft YaHei", sans-serif`;
+  ctx.textAlign = 'center';
+  for (const lb of labels) {
+    if (lb.box.layer_zone === 'shell' || lb.box.layer_zone === 'carrier_pcb') continue;
+    ctx.fillStyle = lb.box.colliding ? '#fecaca' : '#f8fafc';
+    ctx.fillText(lb.box.id, lb.x, lb.y);
+  }
+}
+
+// Populate sidebar
+document.getElementById('colCount').textContent = DATA.collisions.length;
+const colDiv = document.getElementById('collisions');
+if (DATA.collisions.length === 0) {
+  colDiv.innerHTML = '<div class="ok-card">未检测到 3D 实体碰撞（请继续复核导线弯折与公差）。</div>';
+} else {
+  colDiv.innerHTML = DATA.collisions.map(c => `<div class="collision-card">⚠ ${c.message}</div>`).join('');
+}
+const listDiv = document.getElementById('list');
+listDiv.innerHTML = DATA.boxes.map(b => `
+  <div class="item ${b.colliding ? 'colliding' : ''}">
+    <span class="swatch" style="background:${b.color}"></span>
+    <div>
+      <div><b>${b.id}</b> — ${b.name} ${b.colliding ? '🔴干涉' : ''}</div>
+      <div class="meta">${b.lx_mm}×${b.ly_mm}×${b.lz_mm} mm | Z:[${b.bounds[4].toFixed(1)}, ${b.bounds[5].toFixed(1)}] | ${b.status} ${b.dims_verified ? '' : '(待实测)'}</div>
+    </div>
+  </div>
+`).join('');
+
+resize();
+</script>
+</body>
+</html>
